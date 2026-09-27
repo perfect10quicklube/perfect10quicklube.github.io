@@ -1,0 +1,40 @@
+/* Shared style for the plain text pages (privacy, accessibility). The home
+   page carries its own styles inline; these match its colours and type. */
+:root {
+  color-scheme: dark;
+  --void: #0A0B0D; --panel: #131519; --bone: #F2EFE9; --soft: #8D949D; --faint: #7B828A;
+  --accent: #E10E2B; --accent-hot: #FF2C46; --hair: rgba(242, 239, 233, 0.14);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--void); color: var(--bone); font: 17px/1.7 "Work Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent-hot); text-underline-offset: 3px; }
+a:hover { color: #fff; }
+:is(a):focus-visible { outline: 2px solid var(--accent-hot); outline-offset: 3px; }
+
+header { border-bottom: 1px solid var(--hair); }
+.bar { max-width: 1340px; margin: 0 auto; padding: 14px clamp(20px, 5vw, 56px); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.home { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--bone); text-decoration: none; }
+.badge { display: grid; place-items: center; width: 40px; height: 40px; padding-top: 2px; background: var(--accent); color: #fff; font: 20px/1 Anton, sans-serif; }
+.name { display: flex; flex-direction: column; gap: 2px; }
+.name b { font: 400 17px/1 Anton, sans-serif; letter-spacing: 0.02em; }
+.name i { font: normal 10px/1 "Bebas Neue", sans-serif; letter-spacing: 0.32em; color: var(--soft); }
+.call { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--accent); color: #fff; text-decoration: none; font: 16px/1 "Bebas Neue", sans-serif; letter-spacing: 0.1em; }
+.call:hover { background: var(--accent-hot); color: #fff; }
+
+main { max-width: 720px; margin: 0 auto; padding: 56px 20px 72px; }
+.eyebrow { margin: 0 0 14px; font: 13px/1 "Bebas Neue", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-hot); }
+h1 { margin: 0 0 12px; font: 400 clamp(44px, 9vw, 72px)/0.95 Anton, sans-serif; text-transform: uppercase; }
+.updated { margin: 0 0 32px; font-size: 14px; color: var(--faint); }
+.lede { font-size: 19px; color: var(--bone); margin: 0 0 8px; }
+h2 { margin: 40px 0 10px; font: 400 26px/1.1 Anton, sans-serif; text-transform: uppercase; letter-spacing: 0.01em; }
+p, li { color: #C9CDD2; }
+p { margin: 0 0 14px; }
+ul { margin: 0; padding-left: 20px; }
+li { margin-bottom: 10px; }
+strong { color: var(--bone); font-weight: 600; }
+
+footer { border-top: 1px solid var(--hair); padding: 24px 20px 32px; text-align: center; font-size: 13px; color: var(--faint); }
+footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 22px; margin-bottom: 6px; }
+footer nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; color: var(--soft); text-decoration: none; }
+footer nav a:hover, footer nav a[aria-current] { color: var(--bone); }
+footer p { margin: 0; }

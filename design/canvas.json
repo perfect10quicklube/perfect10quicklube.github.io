@@ -1,0 +1,104 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "title": "Perfect 10 — Signature",
+      "page": "page-1",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 10700,
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Phone.dc.html",
+      "title": "Perfect 10 — Phone",
+      "page": "page-1",
+      "x": 1560,
+      "y": 0,
+      "w": 390,
+      "h": 14100,
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Neighborhood.dc.html",
+      "title": "Version A — Front Counter",
+      "page": "page-2",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 9400,
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Precision.dc.html",
+      "title": "Version B — Service Record",
+      "page": "page-2",
+      "x": 1560,
+      "y": 0,
+      "w": 1440,
+      "h": 8800,
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "dir-c",
+      "page": "page-1",
+      "x": 0,
+      "y": -340,
+      "w": 460,
+      "text": "THE CHOSEN DIRECTION — SIGNATURE\n\nOil-black ground, Anton set huge, a red ticker band, a skewed AMSOIL stripe, ghost \"10\" numerals drifting behind the page on scroll, and one full inversion to bone white at the loyalty story. The car wash gets a 210px \"50%\".\n\nStill to resolve: it needs real photography to carry its weight — every plate on it is still a placeholder."
+    },
+    {
+      "id": "phone-note",
+      "page": "page-1",
+      "x": 1560,
+      "y": -340,
+      "w": 390,
+      "text": "PHONE — 390 × 844\n\nSame page, rebuilt for a thumb rather than reflowed. What changed:\n\n· The phone number is a button in the sticky header, reachable from anywhere on the page, and repeats at the end of Services, FAQs and the close.\n· Nav collapses into a tap-to-open menu; every row clears 48px.\n· Services become stacked cards instead of a four-column row — name, what it is, then time and price on one line.\n· Display type drops from 100px to 46px so the authored line breaks still hold at 350px of usable width.\n· Testimonials show five instead of seven; the page says so.\n\nNo fake status bar and no fake keyboard — the real ones render on top of this on a real phone."
+    },
+    {
+      "id": "assets-note",
+      "page": "page-1",
+      "x": -560,
+      "y": 0,
+      "w": 460,
+      "text": "WHAT IS REAL HERE\n\nVerified and used as-is: phone (763) 783-5700, Spring Lake Park MN 55432, Mon–Fri 8–6 / Sat 8–5 / Sun 10–4, walk-in, AMSOIL dealer, 12-point inspection, the half-off car wash. Testimonials are real reviews with real names, word for word from the shop's own site — the page shows seven of the twelve and says so.\n\nFrom your brief rather than the old site: the 7–10+ year customer tenure and the \"locally owned, family business\" framing.\n\nMarked as holes in italic brackets, never invented: prices, street address, payment methods, team names and roles, Facebook / Yelp / Google URLs, current coupons.\n\nPhotography: the assets folder in this repo is empty, so every photo is a marked plate. Nothing was generated to fill one."
+    },
+    {
+      "id": "dir-a",
+      "page": "page-2",
+      "x": 0,
+      "y": -300,
+      "w": 420,
+      "text": "VERSION A — FRONT COUNTER\nNot chosen. Kept for reference.\n\nUser-friendly charm: warm paper ground, soft plates, services as a menu board with dot-leader rows, coupons as perforated tickets."
+    },
+    {
+      "id": "dir-b",
+      "page": "page-2",
+      "x": 1560,
+      "y": -300,
+      "w": 420,
+      "text": "VERSION B — SERVICE RECORD\nNot chosen. Kept for reference.\n\nThe professional one: a precision grid of hairlines, numbered sections 01–08, services as a real spec table with Time / Detail / From columns."
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "page-1"
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "name": "Signature"
+    },
+    {
+      "id": "page-2",
+      "name": "Other directions"
+    }
+  ]
+}

@@ -1,0 +1,752 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Oswald:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap">
+  <style>
+    :root {
+      --paper: #F7F4EE;
+      --surface: #FFFDF9;
+      --ink: #1A1C20;
+      --soft: #6B6760;
+      --faint: #9A958C;
+      --rule: rgba(26, 28, 32, 0.12);
+      --rule-soft: rgba(26, 28, 32, 0.07);
+      --accent: #C8102E;
+      --accent-deep: #9E0C24;
+      --lift: 0 1px 2px rgba(60, 48, 30, 0.05), 0 8px 18px -8px rgba(60, 48, 30, 0.14), 0 26px 44px -28px rgba(60, 48, 30, 0.20);
+      --lift-hi: 0 2px 4px rgba(60, 48, 30, 0.06), 0 16px 30px -10px rgba(60, 48, 30, 0.18), 0 40px 60px -34px rgba(60, 48, 30, 0.26);
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Work Sans", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    * { box-sizing: border-box; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-deep); }
+    p { margin: 0; }
+    h1, h2, h3, h4 { margin: 0; font-family: "Archivo", system-ui, sans-serif; letter-spacing: -0.025em; line-height: 1.02; }
+    ::selection { background: var(--accent); color: #fff; }
+
+    .lbl {
+      font-family: "Oswald", system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+    .hole {
+      font-style: italic;
+      color: var(--faint);
+      border-bottom: 1px dotted var(--faint);
+      font-size: 0.92em;
+    }
+
+    /* Scroll reveals. Default state is fully visible; the animation is layered
+       on only where the browser supports a view timeline. */
+    @keyframes riseIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .rise { animation: riseIn linear both; animation-timeline: view(); animation-range: entry 2% cover 22%; }
+        .slide { animation: slideIn linear both; animation-timeline: view(); animation-range: entry 2% cover 24%; }
+      }
+    }
+
+    .pressable { transition: transform 140ms cubic-bezier(.2,.7,.3,1), box-shadow 220ms cubic-bezier(.2,.7,.3,1); }
+    .pressable:hover { transform: translateY(-4px); box-shadow: var(--lift-hi); }
+    .pressable:active { transform: translateY(-1px); }
+  </style>
+</helmet>
+
+<div style="width: 100%; overflow: clip; background: var(--paper);">
+
+  <!-- ───────────── HEADER ───────────── -->
+  <header style="position: sticky; top: 0; z-index: 40; background: rgba(247,244,238,0.92); backdrop-filter: blur(14px) saturate(1.3); border-bottom: 1px solid var(--rule);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 14px 48px; display: flex; align-items: center; gap: 32px;">
+
+      <a href="#top" style="display: flex; align-items: center; gap: 11px; color: var(--ink); flex: none;">
+        <span style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--accent); color: #fff; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -0.04em; box-shadow: 0 4px 12px -3px rgba(200,16,46,0.45);">10</span>
+        <span style="display: flex; flex-direction: column; gap: 1px;">
+          <span style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; line-height: 1;">Perfect 10</span>
+          <span class="lbl" style="font-size: 10px; letter-spacing: 0.18em;">Quick Lube</span>
+        </span>
+      </a>
+
+      <nav style="display: flex; gap: 4px; margin-left: auto;">
+        <a href="#services" style="font-family: 'Oswald', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); padding: 9px 13px; border-radius: 9px; transition: color 160ms ease, background-color 160ms ease;" onmouseover="this.style.color='var(--ink)';this.style.background='rgba(26,28,32,0.055)'" onmouseout="this.style.color='var(--soft)';this.style.background='transparent'">Services</a>
+        <a href="#team" style="font-family: 'Oswald', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); padding: 9px 13px; border-radius: 9px; transition: color 160ms ease, background-color 160ms ease;" onmouseover="this.style.color='var(--ink)';this.style.background='rgba(26,28,32,0.055)'" onmouseout="this.style.color='var(--soft)';this.style.background='transparent'">The Team</a>
+        <a href="#process" style="font-family: 'Oswald', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); padding: 9px 13px; border-radius: 9px; transition: color 160ms ease, background-color 160ms ease;" onmouseover="this.style.color='var(--ink)';this.style.background='rgba(26,28,32,0.055)'" onmouseout="this.style.color='var(--soft)';this.style.background='transparent'">The Process</a>
+        <a href="#about" style="font-family: 'Oswald', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); padding: 9px 13px; border-radius: 9px; transition: color 160ms ease, background-color 160ms ease;" onmouseover="this.style.color='var(--ink)';this.style.background='rgba(26,28,32,0.055)'" onmouseout="this.style.color='var(--soft)';this.style.background='transparent'">About</a>
+        <a href="#faqs" style="font-family: 'Oswald', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); padding: 9px 13px; border-radius: 9px; transition: color 160ms ease, background-color 160ms ease;" onmouseover="this.style.color='var(--ink)';this.style.background='rgba(26,28,32,0.055)'" onmouseout="this.style.color='var(--soft)';this.style.background='transparent'">FAQs</a>
+        <a href="#contact" style="font-family: 'Oswald', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); padding: 9px 13px; border-radius: 9px; transition: color 160ms ease, background-color 160ms ease;" onmouseover="this.style.color='var(--ink)';this.style.background='rgba(26,28,32,0.055)'" onmouseout="this.style.color='var(--soft)';this.style.background='transparent'">Contact</a>
+      </nav>
+
+      <a href="tel:7637835700" class="pressable" style="flex: none; display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: -0.01em; padding: 11px 18px; border-radius: 10px; box-shadow: var(--lift);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2L21 14.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3Z"/></svg>
+        (763) 783-5700
+      </a>
+    </div>
+  </header>
+
+  <!-- ───────────── HERO ───────────── -->
+  <section id="top" style="max-width: 1200px; margin: 0 auto; padding: 84px 48px 72px;">
+    <div style="display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 68px; align-items: center;">
+
+      <div class="rise">
+        <div style="display: inline-flex; align-items: center; gap: 9px; background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: 7px 15px 7px 9px; box-shadow: var(--lift); margin-bottom: 30px;">
+          <span style="display: grid; place-items: center; width: 21px; height: 21px; border-radius: 999px; background: #1F7A43;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4.5 4.5L19 7"/></svg>
+          </span>
+          <span class="lbl" style="color: var(--ink); letter-spacing: 0.14em; font-size: 11.5px;">Walk-ins only &middot; no appointment needed</span>
+        </div>
+
+        <h1 style="font-size: 72px; font-weight: 800; margin-bottom: 26px;">
+          Pull in.<br>
+          We&rsquo;ll take it<br>
+          from <span style="color: var(--accent);">here.</span>
+        </h1>
+
+        <p style="font-size: 19px; line-height: 1.7; color: var(--soft); max-width: 43ch; margin-bottom: 34px;">
+          Three bays, AMSOIL synthetics, and a 12-point inspection with every service &mdash; most oil changes done in under 30 minutes. You hear the price before we touch the car, and nothing gets added without your OK.
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 38px;">
+          <a href="tel:7637835700" class="pressable" style="display: inline-flex; align-items: center; gap: 9px; background: var(--accent); color: #fff; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 16px; padding: 15px 26px; border-radius: 12px; box-shadow: var(--lift);">
+            Call the shop
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#services" class="pressable" style="display: inline-flex; align-items: center; gap: 9px; background: var(--surface); color: var(--ink); border: 1px solid var(--rule); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 16px; padding: 15px 26px; border-radius: 12px; box-shadow: var(--lift);">
+            See services &amp; pricing
+          </a>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px 28px; padding-top: 26px; border-top: 1px solid var(--rule);">
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <span class="lbl" style="font-size: 10.5px;">Mon &ndash; Fri</span>
+            <span style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 16px;">8am &ndash; 6pm</span>
+          </div>
+          <div style="width: 1px; background: var(--rule-soft);"></div>
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <span class="lbl" style="font-size: 10.5px;">Saturday</span>
+            <span style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 16px;">8am &ndash; 5pm</span>
+          </div>
+          <div style="width: 1px; background: var(--rule-soft);"></div>
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <span class="lbl" style="font-size: 10.5px;">Sunday</span>
+            <span style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 16px;">10am &ndash; 4pm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo plate + floating tags -->
+      <div class="rise" style="position: relative;">
+        <div style="position: relative; border-radius: 20px; overflow: hidden; background: var(--surface); border: 1px solid var(--rule); box-shadow: var(--lift-hi);">
+          <div style="aspect-ratio: 4 / 3.2; display: grid; place-items: center; text-align: center; padding: 40px; background: repeating-linear-gradient(135deg, rgba(26,28,32,0.028) 0 12px, transparent 12px 24px), #EFEBE3;">
+            <div>
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="var(--faint)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 14px;" aria-hidden="true"><rect x="2.5" y="4" width="19" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="2"/><path d="m3 17 5-4.5 4 3.2L16.5 12 21 16"/></svg>
+              <div class="lbl" style="font-size: 11px; color: var(--faint);">Photo plate</div>
+              <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 17px; margin-top: 6px; color: var(--soft);">The main bay &mdash; all three in frame</div>
+              <div class="hole" style="display: block; margin-top: 8px; border: 0;">[Owner: landscape photo, approx. 1600&times;1280]</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating fact tag -->
+        <div class="pressable" style="position: absolute; left: -26px; top: 42px; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 18px; box-shadow: var(--lift-hi); width: 172px;">
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.03em; line-height: 1;">3</div>
+          <div class="lbl" style="margin-top: 5px; font-size: 10.5px;">Service bays</div>
+        </div>
+
+        <!-- AMSOIL slot -->
+        <div class="pressable" style="position: absolute; right: -22px; bottom: 56px; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 15px 18px; box-shadow: var(--lift-hi); width: 196px;">
+          <div class="lbl" style="font-size: 10px; margin-bottom: 7px;">AMSOIL dealer</div>
+          <div style="height: 26px; border-radius: 5px; background: repeating-linear-gradient(135deg, rgba(200,16,46,0.10) 0 7px, rgba(200,16,46,0.04) 7px 14px); display: grid; place-items: center;">
+            <span style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.06em; color: var(--accent);">AMSOIL LOGO</span>
+          </div>
+          <div style="font-size: 12.5px; color: var(--soft); margin-top: 8px; line-height: 1.45;">&ldquo;The First in Synthetics&rdquo;</div>
+        </div>
+
+        <!-- Under-30 tag -->
+        <div class="pressable" style="position: absolute; right: 28px; top: -20px; background: var(--accent); color: #fff; border-radius: 14px; padding: 13px 18px; box-shadow: 0 14px 30px -12px rgba(200,16,46,0.55);">
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; line-height: 1;">Under 30 min</div>
+          <div style="font-family: 'Oswald', sans-serif; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.86; margin-top: 4px;">Most oil changes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── TRUST STRIP ───────────── -->
+  <section style="border-block: 1px solid var(--rule); background: var(--surface);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 30px 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px;">
+      <div style="display: flex; align-items: flex-start; gap: 13px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px;" aria-hidden="true"><path d="M12 3.5c3.8 4.2 5.8 7 5.8 9.4A5.8 5.8 0 0 1 6.2 12.9c0-2.4 2-5.2 5.8-9.4Z"/></svg>
+        <div><div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15.5px;">Full synthetic AMSOIL</div><div style="font-size: 14px; color: var(--soft); line-height: 1.5;">Standard and blend too</div></div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 13px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px;" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M12 12 15.5 8.8"/><path d="M4 12h1.6M18.4 12H20M6.4 7.1l1.1 1.1"/></svg>
+        <div><div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15.5px;">12-point inspection</div><div style="font-size: 14px; color: var(--soft); line-height: 1.5;">Included with every service</div></div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 13px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px;" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3 1.8"/></svg>
+        <div><div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15.5px;">No appointment</div><div style="font-size: 14px; color: var(--soft); line-height: 1.5;">Walk in any day we&rsquo;re open</div></div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 13px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px;" aria-hidden="true"><path d="M3.5 17.5h17M5.5 17.5l1.4-5.2a2 2 0 0 1 1.9-1.5h6.4a2 2 0 0 1 1.9 1.5l1.4 5.2"/><circle cx="7.5" cy="20" r="1.3"/><circle cx="16.5" cy="20" r="1.3"/><path d="M9 7.5V4M12 7.5V3M15 7.5V4"/></svg>
+        <div><div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15.5px;">Half off the car wash</div><div style="font-size: 14px; color: var(--soft); line-height: 1.5;">Next door, with every service</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── PROCESS ───────────── -->
+  <section id="process" style="max-width: 1200px; margin: 0 auto; padding: 96px 48px 88px;">
+    <div class="rise" style="max-width: 620px; margin-bottom: 52px;">
+      <div class="lbl" style="margin-bottom: 14px;">The process</div>
+      <h2 style="font-size: 46px; font-weight: 800; margin-bottom: 16px;">What actually happens when you pull in</h2>
+      <p style="font-size: 18px; color: var(--soft);">Four steps. No booking, no phone tree, no service advisor talking you into something.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px;">
+      <div class="rise pressable" style="background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 28px 24px 26px; box-shadow: var(--lift);">
+        <div style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: rgba(200,16,46,0.09); color: var(--accent); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 16px; margin-bottom: 20px;">01</div>
+        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 10px; line-height: 1.2;">You pull in</h3>
+        <p style="font-size: 15px; color: var(--soft); line-height: 1.6;">That is the whole appointment. If all three bays are full, the wait is usually the length of one oil change.</p>
+      </div>
+      <div class="rise pressable" style="background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 28px 24px 26px; box-shadow: var(--lift);">
+        <div style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: rgba(200,16,46,0.09); color: var(--accent); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 16px; margin-bottom: 20px;">02</div>
+        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 10px; line-height: 1.2;">You hear the price first</h3>
+        <p style="font-size: 15px; color: var(--soft); line-height: 1.6;">Price depends on the oil your engine takes. Nothing gets added without you saying yes to it.</p>
+      </div>
+      <div class="rise pressable" style="background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 28px 24px 26px; box-shadow: var(--lift);">
+        <div style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: rgba(200,16,46,0.09); color: var(--accent); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 16px; margin-bottom: 20px;">03</div>
+        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 10px; line-height: 1.2;">The 12-point runs either way</h3>
+        <p style="font-size: 15px; color: var(--soft); line-height: 1.6;">Fluids, filters, belts, wipers, tire pressure. You get told what we found &mdash; being told is not the same as being sold.</p>
+      </div>
+      <div class="rise pressable" style="background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 28px 24px 26px; box-shadow: var(--lift);">
+        <div style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: rgba(200,16,46,0.09); color: var(--accent); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 16px; margin-bottom: 20px;">04</div>
+        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 10px; line-height: 1.2;">You leave with half off the wash</h3>
+        <p style="font-size: 15px; color: var(--soft); line-height: 1.6;">Every service comes with half off at Perfect 10 Car Wash, the building beside us. One stop.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── SERVICES ───────────── -->
+  <section id="services" style="background: var(--surface); border-block: 1px solid var(--rule);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 92px 48px;">
+
+      <div class="rise" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 44px; flex-wrap: wrap;">
+        <div style="max-width: 620px;">
+          <div class="lbl" style="margin-bottom: 14px;">Services &amp; pricing</div>
+          <h2 style="font-size: 46px; font-weight: 800; margin-bottom: 16px;">Everything we do, and what it is</h2>
+          <p style="font-size: 18px; color: var(--soft);">Prices depend on the oil your engine takes, so you get the number out loud before any work starts.</p>
+        </div>
+        <div style="background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 22px; max-width: 300px;">
+          <div class="lbl" style="font-size: 10.5px; margin-bottom: 6px;">Not sure which oil?</div>
+          <p style="font-size: 14.5px; color: var(--soft); line-height: 1.55;">Pull in and ask. We look it up, tell you the price, and you decide from the waiting room.</p>
+        </div>
+      </div>
+
+      <!-- Menu board -->
+      <div style="border-top: 2px solid var(--ink);">
+
+        <div class="slide" style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 130px 120px; gap: 24px; align-items: baseline; padding: 26px 10px; border-bottom: 1px solid var(--rule-soft); transition: background-color 180ms ease, padding 180ms ease;" onmouseover="this.style.background='rgba(200,16,46,0.035)';this.style.paddingLeft='20px'" onmouseout="this.style.background='transparent';this.style.paddingLeft='10px'">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.8 4.2 5.8 7 5.8 9.4A5.8 5.8 0 0 1 6.2 12.9c0-2.4 2-5.2 5.8-9.4Z"/></svg>
+          <div>
+            <h3 style="font-size: 23px; font-weight: 700; margin-bottom: 7px;">Full-service oil change</h3>
+            <p style="font-size: 15.5px; color: var(--soft); line-height: 1.6; max-width: 56ch;">Standard, synthetic blend, or full synthetic AMSOIL. Up to 5 quarts, new filter, fluids topped off, 12-point inspection included.</p>
+          </div>
+          <div><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">Time</div><div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px;">Under 30 min</div></div>
+          <div style="text-align: right;"><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">From</div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 20px;"><span class="hole">[PRICE]</span></div></div>
+        </div>
+
+        <div class="slide" style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 130px 120px; gap: 24px; align-items: baseline; padding: 26px 10px; border-bottom: 1px solid var(--rule-soft); transition: background-color 180ms ease, padding 180ms ease;" onmouseover="this.style.background='rgba(200,16,46,0.035)';this.style.paddingLeft='20px'" onmouseout="this.style.background='transparent';this.style.paddingLeft='10px'">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12l-4 6v7l-4 2.5v-9.5Z"/></svg>
+          <div>
+            <h3 style="font-size: 23px; font-weight: 700; margin-bottom: 7px;">AMSOIL full synthetic</h3>
+            <p style="font-size: 15.5px; color: var(--soft); line-height: 1.6; max-width: 56ch;">The oil this shop is built around. AMSOIL has been making synthetic motor oil since 1972 and calls itself &ldquo;The First in Synthetics.&rdquo;</p>
+          </div>
+          <div><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">Dealer</div><div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px;">AMSOIL</div></div>
+          <div style="text-align: right;"><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">From</div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 20px;"><span class="hole">[PRICE]</span></div></div>
+        </div>
+
+        <div class="slide" style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 130px 120px; gap: 24px; align-items: baseline; padding: 26px 10px; border-bottom: 1px solid var(--rule-soft); transition: background-color 180ms ease, padding 180ms ease;" onmouseover="this.style.background='rgba(200,16,46,0.035)';this.style.paddingLeft='20px'" onmouseout="this.style.background='transparent';this.style.paddingLeft='10px'">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M12 12 15.5 8.8"/><path d="M4 12h1.6M18.4 12H20M6.4 7.1l1.1 1.1M17.6 7.1l-1.1 1.1"/></svg>
+          <div>
+            <h3 style="font-size: 23px; font-weight: 700; margin-bottom: 7px;">12-point maintenance inspection</h3>
+            <p style="font-size: 15.5px; color: var(--soft); line-height: 1.6; max-width: 56ch;">Fluids, filters, belts, wipers and pressures, checked and reported. Runs with every service.</p>
+          </div>
+          <div><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">Report</div><div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px;">Verbal</div></div>
+          <div style="text-align: right;"><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">Cost</div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 20px; color: #1F7A43;">Included</div></div>
+        </div>
+
+        <div class="slide" style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 130px 120px; gap: 24px; align-items: baseline; padding: 26px 10px; border-bottom: 1px solid var(--rule-soft); transition: background-color 180ms ease, padding 180ms ease;" onmouseover="this.style.background='rgba(200,16,46,0.035)';this.style.paddingLeft='20px'" onmouseout="this.style.background='transparent';this.style.paddingLeft='10px'">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="2"/><path d="M7 9V6.5M12 9V5M17 9V6.5M7 16v2M12 16v3M17 16v2"/></svg>
+          <div>
+            <h3 style="font-size: 23px; font-weight: 700; margin-bottom: 7px;">Transmission service</h3>
+            <p style="font-size: 15.5px; color: var(--soft); line-height: 1.6; max-width: 56ch;">Fluid service for car, truck and fleet vehicles. Regular service is what keeps a transmission from becoming a repair.</p>
+          </div>
+          <div><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">Fleet</div><div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px;">Yes</div></div>
+          <div style="text-align: right;"><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">From</div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 20px;"><span class="hole">[PRICE]</span></div></div>
+        </div>
+
+        <div class="slide" style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 130px 120px; gap: 24px; align-items: baseline; padding: 26px 10px; border-bottom: 1px solid var(--rule-soft); transition: background-color 180ms ease, padding 180ms ease;" onmouseover="this.style.background='rgba(200,16,46,0.035)';this.style.paddingLeft='20px'" onmouseout="this.style.background='transparent';this.style.paddingLeft='10px'">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5"/></svg>
+          <div>
+            <h3 style="font-size: 23px; font-weight: 700; margin-bottom: 7px;">Differential &amp; transfer case</h3>
+            <p style="font-size: 15.5px; color: var(--soft); line-height: 1.6; max-width: 56ch;">Keeps torque moving cleanly from the transmission to the wheels. Worth doing on anything that tows or drives all four.</p>
+          </div>
+          <div><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">Time</div><div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px;"><span class="hole">[TIME]</span></div></div>
+          <div style="text-align: right;"><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">From</div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 20px;"><span class="hole">[PRICE]</span></div></div>
+        </div>
+
+        <div class="slide" style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 130px 120px; gap: 24px; align-items: baseline; padding: 26px 10px; border-bottom: 1px solid var(--rule-soft); transition: background-color 180ms ease, padding 180ms ease;" onmouseover="this.style.background='rgba(200,16,46,0.035)';this.style.paddingLeft='20px'" onmouseout="this.style.background='transparent';this.style.paddingLeft='10px'">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M7 5.5v13M11 5.5v13M15 5.5v13"/></svg>
+          <div>
+            <h3 style="font-size: 23px; font-weight: 700; margin-bottom: 7px;">Air &amp; cabin filters</h3>
+            <p style="font-size: 15.5px; color: var(--soft); line-height: 1.6; max-width: 56ch;">Engine air and cabin air. We will show you the old one and let you decide whether it actually needs replacing.</p>
+          </div>
+          <div><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">Time</div><div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px;">Same visit</div></div>
+          <div style="text-align: right;"><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">From</div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 20px;"><span class="hole">[PRICE]</span></div></div>
+        </div>
+
+        <div class="slide" style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 130px 120px; gap: 24px; align-items: baseline; padding: 26px 10px; border-bottom: 1px solid var(--rule-soft); transition: background-color 180ms ease, padding 180ms ease;" onmouseover="this.style.background='rgba(200,16,46,0.035)';this.style.paddingLeft='20px'" onmouseout="this.style.background='transparent';this.style.paddingLeft='10px'">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5 9 5.5l2.5 1L7.5 19Z"/><path d="M9 5.5 19 14"/></svg>
+          <div>
+            <h3 style="font-size: 23px; font-weight: 700; margin-bottom: 7px;">Wiper blades</h3>
+            <p style="font-size: 15.5px; color: var(--soft); line-height: 1.6; max-width: 56ch;">Fitted while you sit. A Minnesota winter is hard on rubber, and this is the cheapest thing on this list.</p>
+          </div>
+          <div><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">Time</div><div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px;">Minutes</div></div>
+          <div style="text-align: right;"><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">From</div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 20px;"><span class="hole">[PRICE]</span></div></div>
+        </div>
+
+        <div class="slide" style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 130px 120px; gap: 24px; align-items: baseline; padding: 26px 10px; border-bottom: 1px solid var(--rule-soft); transition: background-color 180ms ease, padding 180ms ease;" onmouseover="this.style.background='rgba(200,16,46,0.035)';this.style.paddingLeft='20px'" onmouseout="this.style.background='transparent';this.style.paddingLeft='10px'">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M4.5 7.8l15 8.4M19.5 7.8l-15 8.4"/></svg>
+          <div>
+            <h3 style="font-size: 23px; font-weight: 700; margin-bottom: 7px;">A/C recharge</h3>
+            <p style="font-size: 15.5px; color: var(--soft); line-height: 1.6; max-width: 56ch;">Handled at the first sign of trouble, air conditioning is a small job. Left alone, it stops being one.</p>
+          </div>
+          <div><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">Time</div><div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px;"><span class="hole">[TIME]</span></div></div>
+          <div style="text-align: right;"><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">From</div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 20px;"><span class="hole">[PRICE]</span></div></div>
+        </div>
+
+        <div class="slide" style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 130px 120px; gap: 24px; align-items: baseline; padding: 26px 10px; border-bottom: 1px solid var(--rule-soft); transition: background-color 180ms ease, padding 180ms ease;" onmouseover="this.style.background='rgba(200,16,46,0.035)';this.style.paddingLeft='20px'" onmouseout="this.style.background='transparent';this.style.paddingLeft='10px'">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.2a4.2 4.2 0 0 0 5.3 5.4L10.4 20a2.6 2.6 0 0 1-3.7-3.7Z"/></svg>
+          <div>
+            <h3 style="font-size: 23px; font-weight: 700; margin-bottom: 7px;">Light-duty repair</h3>
+            <p style="font-size: 15.5px; color: var(--soft); line-height: 1.6; max-width: 56ch;">Small jobs we can take on without booking the car in for a day. Call and ask &mdash; if it is not ours, we will say so.</p>
+          </div>
+          <div><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">Quote</div><div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px;">Before work</div></div>
+          <div style="text-align: right;"><div class="lbl" style="font-size: 10px; margin-bottom: 4px;">Ask</div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 15px;">(763) 783-5700</div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── COUPONS ───────────── -->
+  <section id="coupons" style="max-width: 1200px; margin: 0 auto; padding: 92px 48px 40px;">
+    <div class="rise" style="max-width: 620px; margin-bottom: 44px;">
+      <div class="lbl" style="margin-bottom: 14px;">Coupons</div>
+      <h2 style="font-size: 46px; font-weight: 800; margin-bottom: 16px;">Nothing to print. Nothing to clip.</h2>
+      <p style="font-size: 18px; color: var(--soft);">Mention it at the counter. That is the whole redemption process.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;">
+
+      <!-- Ticket 1 -->
+      <div class="rise pressable" style="position: relative; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; box-shadow: var(--lift); overflow: hidden;">
+        <div style="background: var(--accent); color: #fff; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-family: 'Oswald', sans-serif; font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase;">Standing offer</span>
+          <span style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 13px;">No expiry</span>
+        </div>
+        <div style="padding: 28px 24px 26px; border-top: 2px dashed var(--rule);">
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.035em; line-height: 1; margin-bottom: 12px;">50<span style="font-size: 26px;">% off</span></div>
+          <h3 style="font-size: 19px; font-weight: 700; margin-bottom: 9px;">The car wash next door</h3>
+          <p style="font-size: 14.5px; color: var(--soft); line-height: 1.6;">With any service at Perfect 10 Quick Lube. Perfect 10 Car Wash is the building beside us.</p>
+        </div>
+      </div>
+
+      <!-- Ticket 2 -->
+      <div class="rise pressable" style="position: relative; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; box-shadow: var(--lift); overflow: hidden;">
+        <div style="background: var(--paper); color: var(--soft); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule);">
+          <span style="font-family: 'Oswald', sans-serif; font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase;">Coupon slot</span>
+        </div>
+        <div style="padding: 28px 24px 26px; border-top: 2px dashed var(--rule);">
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.035em; line-height: 1; margin-bottom: 12px; color: var(--faint);">&mdash;</div>
+          <h3 style="font-size: 19px; font-weight: 700; margin-bottom: 9px; color: var(--soft);">Your current oil change offer</h3>
+          <p style="font-size: 14.5px; color: var(--soft); line-height: 1.6;"><span class="hole">[Owner: the old site pointed at a Print Coupons page. Whatever is live now goes here &mdash; amount, service, and any expiry.]</span></p>
+        </div>
+      </div>
+
+      <!-- Ticket 3 -->
+      <div class="rise pressable" style="position: relative; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; box-shadow: var(--lift); overflow: hidden;">
+        <div style="background: var(--paper); color: var(--soft); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule);">
+          <span style="font-family: 'Oswald', sans-serif; font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase;">Coupon slot</span>
+        </div>
+        <div style="padding: 28px 24px 26px; border-top: 2px dashed var(--rule);">
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.035em; line-height: 1; margin-bottom: 12px; color: var(--faint);">&mdash;</div>
+          <h3 style="font-size: 19px; font-weight: 700; margin-bottom: 9px; color: var(--soft);">Fleet or repeat-visit offer</h3>
+          <p style="font-size: 14.5px; color: var(--soft); line-height: 1.6;"><span class="hole">[Owner: optional. Delete this ticket if there is only one live offer &mdash; two cards read fine.]</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── CAR WASH ───────────── -->
+  <section style="max-width: 1200px; margin: 0 auto; padding: 52px 48px 92px;">
+    <div class="rise" style="background: var(--ink); color: #F5F3EF; border-radius: 24px; overflow: hidden; box-shadow: var(--lift-hi);">
+      <div style="display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; align-items: stretch;">
+
+        <div style="padding: 56px 52px;">
+          <div style="font-family: 'Oswald', sans-serif; font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; color: #A9A49A; margin-bottom: 20px;">Next door &middot; Perfect 10 Car Wash</div>
+          <h2 style="font-size: 50px; font-weight: 800; line-height: 1.02; margin-bottom: 20px;">
+            Half off the wash,<br>every single service.
+          </h2>
+          <p style="font-size: 17.5px; line-height: 1.65; color: #BDB8AE; max-width: 46ch; margin-bottom: 32px;">
+            It is the building beside us. Any service at the lube takes half off your wash &mdash; which is why people keep mentioning it in their reviews without being asked to.
+          </p>
+          <div style="display: flex; gap: 22px; padding-top: 26px; border-top: 1px solid rgba(245,243,239,0.16);">
+            <div><div style="font-family: 'Oswald', sans-serif; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #8F8A80; margin-bottom: 5px;">To redeem</div><div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15.5px;">Mention it at the counter</div></div>
+            <div style="width: 1px; background: rgba(245,243,239,0.16);"></div>
+            <div><div style="font-family: 'Oswald', sans-serif; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #8F8A80; margin-bottom: 5px;">To print</div><div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15.5px;">Nothing</div></div>
+          </div>
+        </div>
+
+        <div style="position: relative; display: grid; place-items: center; text-align: center; padding: 48px 36px; background: repeating-linear-gradient(135deg, rgba(245,243,239,0.035) 0 14px, transparent 14px 28px), #24262B; border-left: 1px solid rgba(245,243,239,0.12);">
+          <div>
+            <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 92px; letter-spacing: -0.05em; line-height: 0.9; color: var(--accent);">50%</div>
+            <div style="font-family: 'Oswald', sans-serif; font-size: 15px; letter-spacing: 0.3em; text-transform: uppercase; color: #F5F3EF; margin-top: 10px;">Off the wash</div>
+            <div style="margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(245,243,239,0.16);">
+              <span class="hole" style="color: #8F8A80; border-color: #8F8A80;">[Photo plate: the car wash tunnel or the two buildings side by side]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── TESTIMONIALS ───────────── -->
+  <section style="background: var(--surface); border-block: 1px solid var(--rule);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 92px 48px;">
+      <div class="rise" style="max-width: 660px; margin-bottom: 48px;">
+        <div class="lbl" style="margin-bottom: 14px;">In their words</div>
+        <h2 style="font-size: 46px; font-weight: 800; margin-bottom: 16px;">Twelve people, unprompted</h2>
+        <p style="font-size: 18px; color: var(--soft);">Six of the twelve shown here, carried over word for word from the reviews already published on the shop&rsquo;s own site.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;">
+
+        <div class="rise pressable" style="background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 28px 26px; box-shadow: var(--lift); display: flex; flex-direction: column; gap: 18px;">
+          <svg width="26" height="20" viewBox="0 0 26 20" fill="var(--accent)" opacity="0.22" aria-hidden="true"><path d="M0 20V11C0 4.9 3.6.8 9.6 0l.9 3.3C7 4.3 5.2 6.2 5 9h4.5v11H0Zm15.5 0V11c0-6.1 3.6-10.2 9.6-11l.9 3.3c-3.5 1-5.3 2.9-5.5 5.7H25v11h-9.5Z"/></svg>
+          <p style="font-size: 16px; line-height: 1.65;">I bring every vehicle I own here and drive past probably 15 quick lubes along the way. The guys do great work!</p>
+          <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--rule-soft); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14.5px;">Duane Rosen</div>
+        </div>
+
+        <div class="rise pressable" style="background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 28px 26px; box-shadow: var(--lift); display: flex; flex-direction: column; gap: 18px;">
+          <svg width="26" height="20" viewBox="0 0 26 20" fill="var(--accent)" opacity="0.22" aria-hidden="true"><path d="M0 20V11C0 4.9 3.6.8 9.6 0l.9 3.3C7 4.3 5.2 6.2 5 9h4.5v11H0Zm15.5 0V11c0-6.1 3.6-10.2 9.6-11l.9 3.3c-3.5 1-5.3 2.9-5.5 5.7H25v11h-9.5Z"/></svg>
+          <p style="font-size: 16px; line-height: 1.65;">Wow! These guys are so kind! They have incredible customer service skills! I tried to tip them and they said NO! They said that they are well taken care of! Totally made my day again!</p>
+          <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--rule-soft); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14.5px;">Yvette Pyka</div>
+        </div>
+
+        <div class="rise pressable" style="background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 28px 26px; box-shadow: var(--lift); display: flex; flex-direction: column; gap: 18px;">
+          <svg width="26" height="20" viewBox="0 0 26 20" fill="var(--accent)" opacity="0.22" aria-hidden="true"><path d="M0 20V11C0 4.9 3.6.8 9.6 0l.9 3.3C7 4.3 5.2 6.2 5 9h4.5v11H0Zm15.5 0V11c0-6.1 3.6-10.2 9.6-11l.9 3.3c-3.5 1-5.3 2.9-5.5 5.7H25v11h-9.5Z"/></svg>
+          <p style="font-size: 16px; line-height: 1.65;">Always friendly, fast and honest. Plus you get half off car wash next door with your service.</p>
+          <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--rule-soft); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14.5px;">Briann DeMotts</div>
+        </div>
+
+        <div class="rise pressable" style="background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 28px 26px; box-shadow: var(--lift); display: flex; flex-direction: column; gap: 18px;">
+          <svg width="26" height="20" viewBox="0 0 26 20" fill="var(--accent)" opacity="0.22" aria-hidden="true"><path d="M0 20V11C0 4.9 3.6.8 9.6 0l.9 3.3C7 4.3 5.2 6.2 5 9h4.5v11H0Zm15.5 0V11c0-6.1 3.6-10.2 9.6-11l.9 3.3c-3.5 1-5.3 2.9-5.5 5.7H25v11h-9.5Z"/></svg>
+          <p style="font-size: 16px; line-height: 1.65;">I&rsquo;ve been to a lot of quick oil change places and this place is by far the best. It used to be pretty close to me but i moved and go out of my way to still visit this place. Awesome oil change, awesome business, awesome team working here!</p>
+          <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--rule-soft); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14.5px;">Isaiah Evans</div>
+        </div>
+
+        <div class="rise pressable" style="background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 28px 26px; box-shadow: var(--lift); display: flex; flex-direction: column; gap: 18px;">
+          <svg width="26" height="20" viewBox="0 0 26 20" fill="var(--accent)" opacity="0.22" aria-hidden="true"><path d="M0 20V11C0 4.9 3.6.8 9.6 0l.9 3.3C7 4.3 5.2 6.2 5 9h4.5v11H0Zm15.5 0V11c0-6.1 3.6-10.2 9.6-11l.9 3.3c-3.5 1-5.3 2.9-5.5 5.7H25v11h-9.5Z"/></svg>
+          <p style="font-size: 16px; line-height: 1.65;">This was my second visit to Perfect 10 and both times was rewarded with prompt, courteous and professional service like in the olden days. Pricing is reasonable and the premises are well kept. I will definitely return for my quarterly oil changes.</p>
+          <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--rule-soft); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14.5px;">Thomas Wright</div>
+        </div>
+
+        <div class="rise pressable" style="background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 28px 26px; box-shadow: var(--lift); display: flex; flex-direction: column; gap: 18px;">
+          <svg width="26" height="20" viewBox="0 0 26 20" fill="var(--accent)" opacity="0.22" aria-hidden="true"><path d="M0 20V11C0 4.9 3.6.8 9.6 0l.9 3.3C7 4.3 5.2 6.2 5 9h4.5v11H0Zm15.5 0V11c0-6.1 3.6-10.2 9.6-11l.9 3.3c-3.5 1-5.3 2.9-5.5 5.7H25v11h-9.5Z"/></svg>
+          <p style="font-size: 16px; line-height: 1.65;">Very quick service, and they don&rsquo;t try to upsell you.</p>
+          <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--rule-soft); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14.5px;">Austin Zane</div>
+        </div>
+      </div>
+
+      <div class="rise" style="margin-top: 26px; display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;">
+        <span class="hole">[Owner: point this at your Google or Yelp page &mdash; see the footer]</span>
+        <a href="#" class="pressable" style="display: inline-flex; align-items: center; gap: 9px; background: var(--paper); border: 1px solid var(--rule); color: var(--ink); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; padding: 13px 24px; border-radius: 11px;">
+          Read all twelve reviews
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── ABOUT / LOYALTY ───────────── -->
+  <section id="about" style="max-width: 1200px; margin: 0 auto; padding: 96px 48px;">
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 68px; align-items: center;">
+
+      <div class="rise">
+        <div class="lbl" style="margin-bottom: 14px;">Locally owned and operated</div>
+        <h2 style="font-size: 48px; font-weight: 800; line-height: 1.04; margin-bottom: 24px;">
+          The crew learns what you drive &mdash; and <span style="color: var(--accent);">remembers your name.</span>
+        </h2>
+        <p style="font-size: 18px; line-height: 1.7; color: var(--soft); margin-bottom: 20px;">
+          A family business that has kept the same customers for seven to ten years and counting. Not because of a loyalty program. Because the crew remembers what you said last time, and tells you when something does not need doing yet.
+        </p>
+        <p style="font-size: 18px; line-height: 1.7; color: var(--soft); margin-bottom: 34px;">
+          It is a small thing, and it is the entire business.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;">
+          <div style="background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 22px 20px;">
+            <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.035em; line-height: 1; margin-bottom: 7px;">7&ndash;10<span style="font-size: 20px;">+ yrs</span></div>
+            <div style="font-size: 14.5px; color: var(--soft); line-height: 1.5;">How long many customers have been coming</div>
+          </div>
+          <div style="background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 22px 20px;">
+            <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.035em; line-height: 1; margin-bottom: 7px;">5</div>
+            <div style="font-size: 14.5px; color: var(--soft); line-height: 1.5;">Cities served: Spring Lake Park, Coon Rapids, Anoka, Blaine, Fridley</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rise" style="position: relative; border-radius: 20px; overflow: hidden; background: var(--surface); border: 1px solid var(--rule); box-shadow: var(--lift-hi);">
+        <div style="aspect-ratio: 4 / 4.4; display: grid; place-items: center; text-align: center; padding: 40px; background: repeating-linear-gradient(135deg, rgba(26,28,32,0.028) 0 12px, transparent 12px 24px), #EFEBE3;">
+          <div>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--faint)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 14px;" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+            <div class="lbl" style="font-size: 11px; color: var(--faint);">Photo plate</div>
+            <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 17px; margin-top: 6px; color: var(--soft);">The crew, on the floor</div>
+            <div class="hole" style="display: block; margin-top: 8px; border: 0;">[Owner: a working shot beats a posed line-up]</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── TEAM ───────────── -->
+  <section id="team" style="background: var(--surface); border-block: 1px solid var(--rule);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 88px 48px;">
+      <div class="rise" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 44px; flex-wrap: wrap;">
+        <div style="max-width: 600px;">
+          <div class="lbl" style="margin-bottom: 14px;">The team</div>
+          <h2 style="font-size: 46px; font-weight: 800; margin-bottom: 16px;">The people who will actually be under your hood</h2>
+          <p style="font-size: 18px; color: var(--soft);">Customers keep writing that the crew here remembers them. Several have been coming for a decade.</p>
+        </div>
+        <p style="font-size: 14.5px; max-width: 300px;"><span class="hole">[Owner: names, roles and years for three to five of the crew, plus a photo each. This section is built and waiting for them &mdash; if you would rather not publish the crew, the cleaner move is to cut it and the nav link.]</span></p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;">
+        <div class="rise pressable" style="background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; box-shadow: var(--lift);">
+          <div style="aspect-ratio: 1 / 1; display: grid; place-items: center; background: repeating-linear-gradient(135deg, rgba(26,28,32,0.028) 0 12px, transparent 12px 24px), #EFEBE3;">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--faint)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+          </div>
+          <div style="padding: 22px 22px 24px;">
+            <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 19px; margin-bottom: 5px;"><span class="hole">[Name]</span></div>
+            <div class="lbl" style="font-size: 10.5px; margin-bottom: 12px;"><span class="hole">[Role]</span> &middot; <span class="hole">[Years here]</span></div>
+            <p style="font-size: 14.5px; color: var(--soft); line-height: 1.6;"><span class="hole">[One plain sentence &mdash; what they are the person to ask about.]</span></p>
+          </div>
+        </div>
+        <div class="rise pressable" style="background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; box-shadow: var(--lift);">
+          <div style="aspect-ratio: 1 / 1; display: grid; place-items: center; background: repeating-linear-gradient(135deg, rgba(26,28,32,0.028) 0 12px, transparent 12px 24px), #EFEBE3;">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--faint)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+          </div>
+          <div style="padding: 22px 22px 24px;">
+            <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 19px; margin-bottom: 5px;"><span class="hole">[Name]</span></div>
+            <div class="lbl" style="font-size: 10.5px; margin-bottom: 12px;"><span class="hole">[Role]</span> &middot; <span class="hole">[Years here]</span></div>
+            <p style="font-size: 14.5px; color: var(--soft); line-height: 1.6;"><span class="hole">[One plain sentence.]</span></p>
+          </div>
+        </div>
+        <div class="rise pressable" style="background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; box-shadow: var(--lift);">
+          <div style="aspect-ratio: 1 / 1; display: grid; place-items: center; background: repeating-linear-gradient(135deg, rgba(26,28,32,0.028) 0 12px, transparent 12px 24px), #EFEBE3;">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--faint)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+          </div>
+          <div style="padding: 22px 22px 24px;">
+            <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 19px; margin-bottom: 5px;"><span class="hole">[Name]</span></div>
+            <div class="lbl" style="font-size: 10.5px; margin-bottom: 12px;"><span class="hole">[Role]</span> &middot; <span class="hole">[Years here]</span></div>
+            <p style="font-size: 14.5px; color: var(--soft); line-height: 1.6;"><span class="hole">[One plain sentence.]</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── FAQ ───────────── -->
+  <section id="faqs" style="max-width: 1200px; margin: 0 auto; padding: 96px 48px;">
+    <div style="display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 64px; align-items: start;">
+
+      <div class="rise">
+        <div class="lbl" style="margin-bottom: 14px;">FAQs</div>
+        <h2 style="font-size: 44px; font-weight: 800; line-height: 1.05; margin-bottom: 18px;">Questions people actually ask</h2>
+        <p style="font-size: 17px; color: var(--soft); margin-bottom: 28px;">If yours is not here, call and ask. Somebody at the counter will know.</p>
+        <a href="tel:7637835700" class="pressable" style="display: inline-flex; align-items: center; gap: 9px; background: var(--surface); border: 1px solid var(--rule); color: var(--ink); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 11px; box-shadow: var(--lift);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2L21 14.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3Z"/></svg>
+          (763) 783-5700
+        </a>
+      </div>
+
+      <div class="rise" style="border-top: 1px solid var(--rule);">
+        <details open style="border-bottom: 1px solid var(--rule-soft); padding: 22px 4px;">
+          <summary style="cursor: pointer; list-style: none; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+            Do I need an appointment for an oil change?
+            <span style="flex: none; color: var(--accent); font-size: 24px; line-height: 1;">&minus;</span>
+          </summary>
+          <p style="font-size: 16.5px; color: var(--soft); line-height: 1.7; margin-top: 14px; max-width: 66ch;">No appointment necessary &mdash; we&rsquo;re a walk-in shop. Most oil changes are completed in under 30 minutes, though wait times can be longer during peak hours (weekday mornings and Saturdays).</p>
+        </details>
+
+        <details style="border-bottom: 1px solid var(--rule-soft); padding: 22px 4px;">
+          <summary style="cursor: pointer; list-style: none; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+            How much does an oil change cost?
+            <span style="flex: none; color: var(--accent); font-size: 24px; line-height: 1;">+</span>
+          </summary>
+          <p style="font-size: 16.5px; color: var(--soft); line-height: 1.7; margin-top: 14px; max-width: 66ch;">Pricing depends on oil type &mdash; standard, synthetic blend, or full synthetic AMSOIL. We&rsquo;ll always confirm the exact price with you before starting any work, and we&rsquo;ll never add a service or charge without your OK first.</p>
+        </details>
+
+        <details style="border-bottom: 1px solid var(--rule-soft); padding: 22px 4px;">
+          <summary style="cursor: pointer; list-style: none; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+            Do you use AMSOIL synthetic oil?
+            <span style="flex: none; color: var(--accent); font-size: 24px; line-height: 1;">+</span>
+          </summary>
+          <p style="font-size: 16.5px; color: var(--soft); line-height: 1.7; margin-top: 14px; max-width: 66ch;">Yes &mdash; we&rsquo;re an AMSOIL dealer and use their full synthetic lubricants, known as &ldquo;The First in Synthetics,&rdquo; on all synthetic oil changes.</p>
+        </details>
+
+        <details style="border-bottom: 1px solid var(--rule-soft); padding: 22px 4px;">
+          <summary style="cursor: pointer; list-style: none; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+            What forms of payment do you accept?
+            <span style="flex: none; color: var(--accent); font-size: 24px; line-height: 1;">+</span>
+          </summary>
+          <p style="font-size: 16.5px; color: var(--soft); line-height: 1.7; margin-top: 14px; max-width: 66ch;"><span class="hole">[Owner: fill in &mdash; cash, all major credit cards, etc.]</span></p>
+        </details>
+
+        <details style="border-bottom: 1px solid var(--rule-soft); padding: 22px 4px;">
+          <summary style="cursor: pointer; list-style: none; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+            Do you service transmissions and do maintenance inspections?
+            <span style="flex: none; color: var(--accent); font-size: 24px; line-height: 1;">+</span>
+          </summary>
+          <p style="font-size: 16.5px; color: var(--soft); line-height: 1.7; margin-top: 14px; max-width: 66ch;">Yes &mdash; every visit includes a 12-point maintenance inspection, and we offer transmission fluid service, air and cabin filter replacement, and wiper blade installation.</p>
+        </details>
+
+        <details style="border-bottom: 1px solid var(--rule-soft); padding: 22px 4px;">
+          <summary style="cursor: pointer; list-style: none; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+            How does the half-price car wash work?
+            <span style="flex: none; color: var(--accent); font-size: 24px; line-height: 1;">+</span>
+          </summary>
+          <p style="font-size: 16.5px; color: var(--soft); line-height: 1.7; margin-top: 14px; max-width: 66ch;">Any service at Perfect 10 Quick Lube takes half off a wash at Perfect 10 Car Wash next door. Mention it at the counter when you pay. There is nothing to print or clip.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── FINAL CTA ───────────── -->
+  <section id="contact" style="background: var(--accent); color: #fff;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 88px 48px;">
+      <div class="rise" style="display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: center;">
+
+        <div>
+          <div style="font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.82; margin-bottom: 18px;">Perfect 10 Quick Lube &middot; Spring Lake Park, MN</div>
+          <h2 style="font-size: 56px; font-weight: 800; line-height: 1.02; margin-bottom: 22px;">See you soon, neighbor.</h2>
+          <p style="font-size: 18.5px; line-height: 1.65; opacity: 0.92; max-width: 46ch;">
+            Walk in any day we&rsquo;re open. Serving Spring Lake Park, Coon Rapids, Anoka, Blaine and Fridley.
+          </p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); border-radius: 20px; padding: 32px 30px; backdrop-filter: blur(6px);">
+          <a href="tel:7637835700" class="pressable" style="display: flex; align-items: center; justify-content: center; gap: 10px; background: #fff; color: var(--accent); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 20px; padding: 18px 24px; border-radius: 13px; margin-bottom: 16px; box-shadow: 0 12px 26px -12px rgba(0,0,0,0.4);">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2L21 14.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3Z"/></svg>
+            (763) 783-5700
+          </a>
+
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 24px;">
+            <a href="#faqs" style="text-align: center; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); color: #fff; font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding: 12px 8px; border-radius: 10px; transition: background-color 160ms ease;" onmouseover="this.style.background='rgba(255,255,255,0.26)'" onmouseout="this.style.background='rgba(255,255,255,0.14)'">FAQs</a>
+            <a href="#services" style="text-align: center; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); color: #fff; font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding: 12px 8px; border-radius: 10px; transition: background-color 160ms ease;" onmouseover="this.style.background='rgba(255,255,255,0.26)'" onmouseout="this.style.background='rgba(255,255,255,0.14)'">AMSOIL</a>
+            <a href="#process" style="text-align: center; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); color: #fff; font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding: 12px 8px; border-radius: 10px; transition: background-color 160ms ease;" onmouseover="this.style.background='rgba(255,255,255,0.26)'" onmouseout="this.style.background='rgba(255,255,255,0.14)'">Process</a>
+          </div>
+
+          <div style="display: grid; gap: 11px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.25);">
+            <div style="display: flex; justify-content: space-between; font-size: 15px;"><span style="opacity: 0.85;">Mon &ndash; Fri</span><span style="font-family: 'Archivo', sans-serif; font-weight: 700;">8am &ndash; 6pm</span></div>
+            <div style="display: flex; justify-content: space-between; font-size: 15px;"><span style="opacity: 0.85;">Saturday</span><span style="font-family: 'Archivo', sans-serif; font-weight: 700;">8am &ndash; 5pm</span></div>
+            <div style="display: flex; justify-content: space-between; font-size: 15px;"><span style="opacity: 0.85;">Sunday</span><span style="font-family: 'Archivo', sans-serif; font-weight: 700;">10am &ndash; 4pm</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── FOOTER ───────────── -->
+  <footer style="background: var(--ink); color: #B9B4AA;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 60px 48px 40px;">
+      <div style="display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 44px; margin-bottom: 44px;">
+
+        <div>
+          <div style="display: flex; align-items: center; gap: 11px; margin-bottom: 18px;">
+            <span style="display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: var(--accent); color: #fff; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 16px;">10</span>
+            <span style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 17px; color: #F5F3EF;">Perfect 10 Quick Lube</span>
+          </div>
+          <p style="font-size: 14.5px; line-height: 1.65; max-width: 38ch; margin-bottom: 16px;">Locally owned and operated. AMSOIL dealer. Serving Spring Lake Park, Coon Rapids, Anoka, Blaine and Fridley.</p>
+          <p style="font-size: 14.5px;"><span class="hole" style="color: #8B867D; border-color: #8B867D;">[Owner: street address goes here. Your current site publishes one nowhere &mdash; this is the single biggest thing missing from it.]</span></p>
+        </div>
+
+        <div>
+          <div style="font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #8B867D; margin-bottom: 16px;">Visit</div>
+          <div style="display: flex; flex-direction: column; gap: 9px; font-size: 14.5px;">
+            <div style="display: flex; justify-content: space-between; gap: 12px;"><span>Mon &ndash; Fri</span><span style="color: #F5F3EF;">8&ndash;6</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px;"><span>Saturday</span><span style="color: #F5F3EF;">8&ndash;5</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px;"><span>Sunday</span><span style="color: #F5F3EF;">10&ndash;4</span></div>
+            <a href="tel:7637835700" style="color: #F5F3EF; margin-top: 6px; font-family: 'Archivo', sans-serif; font-weight: 700;">(763) 783-5700</a>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #8B867D; margin-bottom: 16px;">Pages</div>
+          <div style="display: flex; flex-direction: column; gap: 9px; font-size: 14.5px;">
+            <a href="#services" style="color: #B9B4AA;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#B9B4AA'">Services &amp; pricing</a>
+            <a href="#coupons" style="color: #B9B4AA;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#B9B4AA'">Coupons</a>
+            <a href="#process" style="color: #B9B4AA;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#B9B4AA'">The process</a>
+            <a href="#team" style="color: #B9B4AA;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#B9B4AA'">The team</a>
+            <a href="#faqs" style="color: #B9B4AA;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#B9B4AA'">FAQs</a>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #8B867D; margin-bottom: 16px;">Find us</div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="#" style="display: flex; align-items: center; gap: 10px; color: #B9B4AA; font-size: 14.5px;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#B9B4AA'">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6A22 22 0 0 0 14.3 3.5c-2.4 0-4 1.45-4 4.1v2.3H7.6V13h2.7v8Z"/></svg>
+              Facebook <span class="hole" style="color: #6E6960; border-color: #6E6960; font-size: 12px;">[URL]</span>
+            </a>
+            <a href="#" style="display: flex; align-items: center; gap: 10px; color: #B9B4AA; font-size: 14.5px;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#B9B4AA'">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.2 3.2v8.3L6 9.3c-.5-.2-.7-.9-.4-1.5l1.6-2.7c.3-.5 1-.8 1.6-.6l2.4.7Zm0 10.4v6.9l-2.4.6c-.6.2-1.3-.1-1.6-.6l-1.4-2.6c-.3-.6-.1-1.2.4-1.5l5-2.8Zm1.7-2.2 4.8-2.6c.5-.3.7-1 .4-1.5L16.5 5c-.3-.5-1-.8-1.6-.6l-2 .6v6.4Zm0 2.2 2 5.7c.2.6.9.9 1.5.7l2.7-1c.6-.2.9-.9.6-1.5l-1.3-2.4c-.3-.5-.9-.7-1.5-.5l-4 1Z"/></svg>
+              Yelp <span class="hole" style="color: #6E6960; border-color: #6E6960; font-size: 12px;">[URL]</span>
+            </a>
+            <a href="#" style="display: flex; align-items: center; gap: 10px; color: #B9B4AA; font-size: 14.5px;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#B9B4AA'">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c-3.6 0-6.5 2.9-6.5 6.5 0 4.9 6.5 12.5 6.5 12.5S18.5 13.9 18.5 9c0-3.6-2.9-6.5-6.5-6.5Zm0 9a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z"/></svg>
+              Google Business <span class="hole" style="color: #6E6960; border-color: #6E6960; font-size: 12px;">[URL]</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding-top: 26px; border-top: 1px solid rgba(245,243,239,0.14); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 13.5px; color: #8B867D;">
+        <span>&copy; 2026 Perfect 10 Quick Lube &middot; AMSOIL dealer</span>
+        <span>Spring Lake Park, Minnesota 55432</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Local-only: the first draft of the site and its test screenshots (69 MB).
+_archive/
+
+# The packaged design canvas — regenerated when the canvas is republished.
+design/*.html
+!design/*.dc.html
+
+# Stray image copies; the real ones live in site/assets/.
+design/*.jpg
+design/*.png
+
+# System files
+Thumbs.db
+desktop.ini
+.DS_Store
+node_modules/
+
+# Cloudflare tooling cache
+.wrangler/
