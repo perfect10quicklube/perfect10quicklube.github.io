@@ -14,6 +14,12 @@ out of search, so the review build never carries the second one.
     python design/v3/tools/make-type-a.py  design/v3/concept-c.html design/v3/concept-c-type-a.html
     python design/v3/tools/svg-type.py     design/v3/concept-c-type-a.html
     cp design/v3/concept-c-type-a.html     site/index.html
+    python design/v3/tools/build-pages.py  site
+    python design/v3/tools/harden-csp.py   site
+
+The last step is not optional. The security policy names each inline script by
+its hash, so changing a page without regenerating them stops every script on
+the site from running.
 
 **The launch build**, for the day this replaces the live site. Same thing
 without `--staging`, which turns indexing back on and puts the pointer back.

@@ -1,12 +1,15 @@
 # Security headers for every page and file. Cloudflare reads this file; it is
 # never served to visitors.
 #
-# The page uses inline styles and small inline scripts, hence 'unsafe-inline'.
+# Each inline script is named by its own hash, so only those exact scripts may
+# run and an injected one cannot. Regenerate them after any change to a page:
+#     python design/v3/tools/harden-csp.py site
+# Inline styles are still allowed, because style attributes cannot be hashed.
 # The only outside sources are Google Fonts for the lettering. The videos are
 # served from this site, so default-src 'self' already covers them, and there
 # are no frames at all.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-8T8lvh0+BFhWiR8xCJzHo62bQqxXamuArC4w4b+U+vw=' 'sha256-W5bqHMOn13wxQdIupFSRrqXRgLCsLX/wIrkjmPrkjKk=' 'sha256-YtI64KKpA0aqgX5a8nwLRdnLFk3I24JuCos7y/+ulzs=' 'sha256-eVpe9tPL6WOqaDbaS4m13A2pPMvX9kujsoojwa+G3G8=' 'sha256-gzUbIGbY8tGLqnbKEg/IBlumxkPSdrAQ9Si+bCyNjUE=' 'sha256-injKk/YBlo9fWKM+SgvsbfF+7A/W2U0mcoDdLdPxdPw=' 'sha256-m1X6DOWdtwvtFbCKi0v5OTUgS/I3BsgmCCssRwcG0tM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
