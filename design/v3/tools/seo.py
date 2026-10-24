@@ -1,0 +1,179 @@
+"""Search engine work for v3: the head tags the preview never had, a band of
+neighbouring cities, and structured data built from the page's own prices so
+the two cannot drift apart.
+
+Safe to run again: it replaces its own blocks rather than stacking them up.
+"""
+import html as ht
+import json, pathlib, re, sys
+
+p = pathlib.Path(sys.argv[1])
+s = p.read_text(encoding="utf-8")
+log = []
+
+# A review copy must not tell search engines that the live site is the real
+# version of it. A page that is both "do not index" and "the real one is over
+# there" can push the "do not index" onto the live site, which would take the
+# real site out of search. So the review build simply leaves the pointer out.
+STAGING = "--staging" in sys.argv
+
+SITE = "https://perfect10quicklube.com"
+# The shop's own list, in the order it was given, minus the repeat of Blaine.
+CITIES = ["Blaine", "Coon Rapids", "Fridley", "Anoka", "Mounds View", "New Brighton",
+          "Shoreview", "Circle Pines", "Ham Lake", "Brooklyn Park"]
+DESC = ("Oil changes in Spring Lake Park, MN. Walk-ins only, first come first served. "
+        "AMSOIL full synthetic, a 15-point inspection every visit, and half off the car wash next door.")
+
+
+def one(old, new, note):
+    global s
+    n = s.count(old)
+    if n != 1:
+        sys.exit(f"expected 1, found {n}: {old[:70]!r}")
+    s = s.replace(old, new)
+    log.append(note)
+
+
+def strip(t):
+    # The AMSOIL badge is a label on the row, not part of the service name.
+    t = re.sub(r'<span class="am-tag">.*?</span>', " ", t, flags=re.S)
+    return re.sub(r"\s+", " ", ht.unescape(re.sub(r"<[^>]+>", " ", t))).replace(" ", " ").strip()
+
+
+# ── 1. Read the page, so the markup below describes what is really there ──
+services = []
+oil = re.search(r'<ul class="oil">(.*?)</ul>', s, re.S)
+for li in re.findall(r"<li>(.*?)</li>", oil.group(1), re.S):
+    name = strip(re.search(r'<span class="nm">(.*?)<small>', li, re.S).group(1))
+    price = re.search(r'<span class="price">([^<]*)', li).group(1).strip()
+    services.append((f"{name} oil change", price))
+for block in re.findall(r'<div class="cat">(.*?)</div>', s, re.S):
+    for li in re.findall(r"<li>(.*?)</li>", block, re.S):
+        nm = re.match(r"<span>(.*?)</span>", li, re.S)
+        pr = re.search(r'<span class="price">([^<]*)', li)
+        if nm and pr:
+            services.append((strip(nm.group(1)), pr.group(1).strip()))
+# Read the hourly row's name off the page too, rather than spelling it here.
+ldr = re.search(r'<div class="ldr">.*?<h3>(.*?)</h3>.*?<div class="rate"><span class="price">([^<]*)', s, re.S)
+if ldr:
+    services.append((strip(ldr.group(1)), ldr.group(2).strip()))
+
+faqs = [(strip(q), strip(a)) for q, a in
+        re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", s, re.S)]
+
+if len(services) < 20:
+    sys.exit(f"only found {len(services)} services; the markup must have changed")
+if len(faqs) < 5:
+    sys.exit(f"only found {len(faqs)} FAQ entries")
+log.append(f"read {len(services)} services and {len(faqs)} questions off the page")
+
+
+def offer(name, price):
+    amount = re.sub(r"[^\d.]", "", price)
+    o = {"@type": "Offer", "itemOffered": {"@type": "Service", "name": name},
+         "priceCurrency": "USD", "price": amount,
+         "availableAtOrFrom": {"@id": f"{SITE}/#shop"}}
+    if price.lower().startswith("from"):
+        o["priceSpecification"] = {"@type": "PriceSpecification", "minPrice": amount, "priceCurrency": "USD"}
+    return o
+
+
+graph = [
+    {"@type": "WebSite", "@id": f"{SITE}/#site", "url": f"{SITE}/",
+     "name": "Perfect “10” Quick Lube", "inLanguage": "en-US",
+     "publisher": {"@id": f"{SITE}/#shop"}},
+    {"@type": "AutoRepair", "@id": f"{SITE}/#shop",
+     "name": "Perfect “10” Quick Lube", "url": f"{SITE}/",
+     "description": DESC,
+     "image": [f"{SITE}/assets/og-image.jpg", f"{SITE}/assets/bays.jpg", f"{SITE}/assets/interior-bay.jpg"],
+     "logo": f"{SITE}/assets/p10-logo.png",
+     "telephone": "+1-763-783-5700", "priceRange": "$$",
+     "currenciesAccepted": "USD",
+     "paymentAccepted": "Cash, Credit Card, Apple Pay, Check",
+     "address": {"@type": "PostalAddress", "streetAddress": "1001 County Rd 10 NE",
+                 "addressLocality": "Spring Lake Park", "addressRegion": "MN",
+                 "postalCode": "55432", "addressCountry": "US"},
+     "geo": {"@type": "GeoCoordinates", "latitude": 45.12412, "longitude": -93.24734},
+     "hasMap": "https://www.google.com/maps/search/?api=1&query=Perfect+10+Quick+Lube+1001+County+Rd+10+NE+Spring+Lake+Park+MN+55432",
+     "openingHoursSpecification": [
+         {"@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "08:00", "closes": "18:00"},
+         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "17:00"},
+         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "16:00"}],
+     "areaServed": [{"@type": "City", "name": c,
+                     "containedInPlace": {"@type": "State", "name": "Minnesota"}}
+                    for c in ["Spring Lake Park"] + CITIES],
+     "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Wheelchair accessible", "value": True}],
+     "sameAs": ["https://www.facebook.com/people/Perfect-10-Quick-Lube/61588833522079/",
+                "https://www.yelp.com/biz/perfect-10-quick-lube-minneapolis",
+                "https://www.google.com/search?kgmid=/g/1vc_p_n0"],
+     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services and pricing",
+                         "itemListElement": [offer(n, pr) for n, pr in services]}},
+    {"@type": "FAQPage", "@id": f"{SITE}/#faq",
+     "mainEntity": [{"@type": "Question", "name": q,
+                     "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
+]
+ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+
+# ── 2. The head ─────────────────────────────────────────────────────────
+ROBOTS = "noindex, nofollow" if STAGING else "index, follow, max-image-preview:large"
+CANON = "" if STAGING else f'\n<link rel="canonical" href="{SITE}/">'
+
+HEAD = f"""<meta name="description" content="{DESC}">
+<meta name="robots" content="{ROBOTS}">
+<meta name="theme-color" content="#FFFBF3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D16" media="(prefers-color-scheme: dark)">{CANON}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Perfect “10” Quick Lube">
+<meta property="og:title" content="Oil Change in Spring Lake Park, MN | Perfect “10” Quick Lube">
+<meta property="og:description" content="{DESC}">
+<meta property="og:url" content="{SITE}/">
+<meta property="og:image" content="{SITE}/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Perfect “10” Quick Lube in Spring Lake Park, Minnesota.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Oil Change in Spring Lake Park, MN | Perfect “10” Quick Lube">
+<meta name="twitter:description" content="{DESC}">
+<meta name="twitter:image" content="{SITE}/assets/og-image.jpg">"""
+
+s = re.sub(r"\n<!-- seo:start -->.*?<!-- seo:end -->", "", s, flags=re.S)
+one('<meta name="color-scheme" content="light dark">',
+    '<meta name="color-scheme" content="light dark">\n<!-- seo:start -->\n' + HEAD + '\n<!-- seo:end -->',
+    "head: description, canonical, sharing cards, theme colour")
+
+# ── 3. Structured data ──────────────────────────────────────────────────
+s = re.sub(r'\n<script type="application/ld\+json">.*?</script>', "", s, flags=re.S)
+one("</head>", f'<script type="application/ld+json">\n{ld}\n</script>\n</head>',
+    f"structured data: the shop, {len(services)} priced services, {len(faqs)} questions, "
+    f"{len(CITIES) + 1} cities")
+
+# ── 4. The band of neighbouring towns ───────────────────────────────────
+# An earlier draft gave the towns a band of their own. It was too much
+# furniture for a list of place names, so they now sit on one quiet line in
+# the footer, where a service area is the normal thing to find.
+s = re.sub(r"\n\n *<!-- area:start -->.*?<!-- area:end -->", "", s, flags=re.S)
+s = re.sub(r"\n *<p class=\"serving\">.*?</p>", "", s, flags=re.S)
+towns = ", ".join(["Spring Lake Park"] + CITIES[:-1]) + f" and {CITIES[-1]}"
+one('    <div class="fine">',
+    f'    <p class="serving">Also serving {towns}.</p>\n    <div class="fine">',
+    f"one footer line naming {len(CITIES) + 1} towns")
+
+# The inserted block brings its own leading newline on top of the one already
+# in the file, so the removal has to take both. Taking only one left a blank
+# line behind on every rebuild, and they stacked up.
+s = re.sub(r"\n\n  /\* ==== area ==== \*/.*?/\* ==== end area ==== \*/", "", s, flags=re.S)
+one("</style>", """
+  /* ==== area ==== */
+  /* One quiet line of towns, sitting with the rest of the small print. */
+  /* It runs the whole footer width; wrapping inside one column looked odd. */
+  .foot .serving { grid-column: 1 / -1; margin: 4px 0 0;
+    color: #8E8778; font: 500 13.5px/1.65 "Figtree", sans-serif; }
+  /* ==== end area ==== */
+</style>""", "band styles")
+
+p.write_text(s, encoding="utf-8")
+print("\n".join("  " + x for x in log))
+print(f"{len(log)} changes")

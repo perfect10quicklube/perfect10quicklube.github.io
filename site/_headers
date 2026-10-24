@@ -11,7 +11,11 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000
 
-# Preview addresses on workers.dev stay out of search results.
-# The real domain, perfect10quicklube.com, is not affected.
+# Every workers.dev address stays out of search results: the numbered preview
+# ones and the plain one this version is reviewed on. The real domain,
+# perfect10quicklube.com, is not affected.
+https://:subdomain.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+
 https://:version.:subdomain.workers.dev/*
-  X-Robots-Tag: noindex
+  X-Robots-Tag: noindex, nofollow

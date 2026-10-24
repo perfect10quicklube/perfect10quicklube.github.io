@@ -3,35 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found | Perfect 10 Quick Lube</title>
-<meta name="robots" content="noindex">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0A0B0D">
-<!-- Served for any unknown address, so every path here starts at the site root. -->
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<title>Page not found | Perfect “10” Quick Lube</title>
+<meta name="description" content="That page does not exist. Find prices, coupons, hours and directions on the Perfect “10” Quick Lube home page.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#FFFBF3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icon-p10-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icon-p10.png" sizes="256x256" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-p10.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Bebas+Neue&amp;family=Work+Sans:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="/assets/page.css">
+<link href="https://fonts.googleapis.com/css2?family=Staatliches&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  /* The day or night choice made on the home page carries over to this one. */
+  (function () {
+    try {
+      var t = localStorage.getItem('p10c-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --page: #FFFBF3; --soft: #FFF3DE; --card: #FFFFFF;
+    --ink: #1D1A17; --ink-2: #5C554B; --line: #EFE4D2;
+    --red: #D7191F; --yellow: #FFC531;
+    --shadow: 0 10px 30px rgba(29,26,23,.08);
+  }
+  :root[data-theme="dark"] {
+    --page: #0B0D16; --soft: #141830; --card: #161B30;
+    --ink: #FFF6E6; --ink-2: #B9B2A5; --line: #27304F;
+    --red: #E62328; --shadow: 0 10px 30px rgba(0,0,0,.4);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --page: #0B0D16; --soft: #141830; --card: #161B30;
+      --ink: #FFF6E6; --ink-2: #B9B2A5; --line: #27304F;
+      --red: #E62328; --shadow: 0 10px 30px rgba(0,0,0,.4);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font: 400 17px/1.65 "Inter", system-ui, sans-serif;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+  a { color: var(--red); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+  header.site {
+    position: sticky; top: 0; z-index: 10; background: var(--page);
+    border-bottom: 1px solid var(--line);
+  }
+  header.site .wrap {
+    display: flex; align-items: center; gap: 16px; min-height: 72px;
+  }
+  header.site img { width: 118px; }
+  header.site .tel {
+    margin-left: auto; display: inline-flex; align-items: center; min-height: 44px;
+    padding: 0 18px; border-radius: 999px; background: var(--red); color: #fff;
+    font: 800 14.5px/1 "Inter", system-ui, sans-serif; text-decoration: none;
+  }
+
+  main { padding: 40px 0 10px; }
+  .kick {
+    margin: 0 0 8px; color: var(--red);
+    font: 800 11.5px/1 "Inter", system-ui, sans-serif;
+    letter-spacing: .2em; text-transform: uppercase;
+  }
+  h1 {
+    margin: 0 0 6px; font: 400 clamp(38px, 6vw, 54px)/1.05 "Staatliches", Impact, sans-serif;
+    letter-spacing: .01em;
+  }
+  .updated { margin: 0 0 26px; color: var(--ink-2); font-size: 14.5px; }
+  .lede {
+    margin: 0 0 30px; padding: 18px 20px; border-radius: 18px;
+    background: var(--soft); border: 1px solid var(--line); font-size: 17.5px;
+  }
+  h2 {
+    margin: 34px 0 10px; font: 400 25px/1.2 "Staatliches", Impact, sans-serif;
+    letter-spacing: .015em;
+  }
+  p, li { color: var(--ink-2); }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 7px; }
+  dl { margin: 0; }
+  dt { margin-top: 16px; font-weight: 700; color: var(--ink); }
+  dd { margin: 2px 0 0; }
+
+  footer.site { margin-top: 44px; border-top: 1px solid var(--line); padding: 20px 0 34px; }
+  footer.site nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 10px; }
+  footer.site nav a { display: inline-flex; align-items: center; min-height: 36px; }
+  footer.site p { margin: 0; font-size: 13.5px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16.5px; }
+    main { padding: 28px 0 6px; }
+  }
+</style>
 </head>
 <body>
-<header>
-  <div class="bar">
-    <a href="/" class="home" aria-label="Perfect 10 Quick Lube home"><span class="badge">10</span><span class="name"><b>PERFECT 10</b><i>QUICK LUBE</i></span></a>
-    <a href="tel:+17637835700" class="call" aria-label="Call the shop, (763) 783-5700">(763) 783-5700</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="/" aria-label="Perfect “10” Quick Lube home">
+      <img src="assets/p10-logo.png" alt="Perfect “10” Quick Lube" width="760" height="246" fetchpriority="high">
+    </a>
+    <a class="tel" href="tel:+17637835700">(763) 783-5700</a>
   </div>
 </header>
 
 <main>
-  <p class="eyebrow">Error 404</p>
-  <h1>Page not found</h1>
-  <p class="lede">That page doesn’t exist, but the shop does. Everything you need is on the home page: prices, coupons, hours and directions.</p>
-  <p><a href="/">Go to the home page</a> or call <a href="tel:+17637835700">(763) 783-5700</a>.</p>
+  <div class="wrap">
+    <p class="kick">Error 404</p>
+    <h1>Page not found</h1>
+    <p class="lede">That page does not exist, but the shop does. Everything you need is
+    on the home page: prices, coupons, hours and directions.</p>
+    <p><a href="/">Go to the home page</a> or call <a href="tel:+17637835700">(763) 783-5700</a>.</p>
+
+  </div>
 </main>
 
-<footer>
-  <p>Perfect 10 Quick Lube · 1001 County Rd 10, Spring Lake Park, MN 55432</p>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/accessibility">Accessibility</a>
+    </nav>
+    <p>© 2026 Perfect “10” Quick Lube · 1001 County Rd 10 NE, Spring Lake Park, MN 55432 · <a href="tel:+17637835700">(763) 783-5700</a></p>
+  </div>
 </footer>
+
 </body>
 </html>
