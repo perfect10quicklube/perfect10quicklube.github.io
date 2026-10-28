@@ -239,7 +239,9 @@
   .scene { position: relative; height: clamp(220px, 24vw, 300px); margin-top: -36px; }
   .scene svg.land { position: absolute; inset: 0; width: 100%; height: 100%; }
   .scene svg.land path { transition: fill .8s ease; }
-  .runner { position: absolute; z-index: 3; width: clamp(250px, 30vw, 420px); left: 40%; bottom: 20%; }
+  /* The wing sweeps a long way left of the bird, so the art starts well
+     clear of the Coupons button rather than at the centre line. */
+  .runner { position: absolute; z-index: 3; width: clamp(250px, 30vw, 420px); left: 50%; bottom: 20%; }
 
   /* Stats band */
   .stats { background: var(--red); color: #fff; padding: 26px 0; }
@@ -478,7 +480,7 @@
     .orb.moon { box-shadow: inset -12px -3px 0 0 #FFF0C8; }
     .hero .kick { padding-right: 60px; }
     .scene { height: 230px; margin-top: 0; }
-    .runner { width: 290px; left: auto; right: -24px; bottom: 22%; }
+    .runner { width: 290px; left: auto; right: -4px; bottom: 22%; }
     .ctas .pill { flex: 1 1 100%; }
     .stats ul { grid-template-columns: 1fr; gap: 12px; }
     .stats li { justify-content: flex-start; }
@@ -1461,7 +1463,7 @@
         <path d="M-40 300 C 260 262, 520 240, 820 222 C 1060 208, 1260 196, 1480 186 L1480 216 C 1260 228, 1060 246, 840 268 C 600 292, 380 300, 300 300 Z" fill="var(--road)"/>
         <path d="M120 296 C 420 262, 700 244, 980 230 C 1180 220, 1320 212, 1460 204" fill="none" stroke="#FFC531" stroke-width="5" stroke-dasharray="30 26" stroke-linecap="round"/>
       </svg>
-      <img class="runner" src="assets/mascot.webp" alt="Mascot placeholder, final art being redrawn" width="1536" height="1024" decoding="async">
+      <img class="runner" src="assets/mascot.webp" alt="The Perfect “10” roadrunner mascot running with a jug of AMSOIL oil" width="900" height="700" decoding="async">
       <div class="season-ground" aria-hidden="true">
         <svg class="pumpkins" viewBox="0 0 240 130">
           <ellipse cx="86" cy="92" rx="54" ry="36" fill="#C8601A"/>
@@ -1776,7 +1778,7 @@
           <h2 class="h2">Nothing to print. <em>Nothing to clip.</em></h2>
           <p class="intro" style="margin-bottom:0">Eco friendly. Digital presentation is accepted. Simply present your coupon to the front desk from your phone.</p>
         </div>
-        <img class="peek" src="assets/mascot.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+        <img class="peek" src="assets/mascot.webp" alt="" width="900" height="700" loading="lazy" decoding="async">
       </div>
       <div class="cps">
         <div class="cp"><svg class="ring" aria-hidden="true"><rect class="bulbs" x="9" y="9" rx="18" stroke-width="7" stroke-dasharray="0 18"/></svg><span class="tag">DIESEL</span><span class="amt">$33 <small>off</small></span><h3>Diesel</h3><p>Oil, lube &amp; filters on diesel vehicles.</p></div>
@@ -1887,7 +1889,7 @@
       <path d="M0 132 C 420 112, 900 112, 1440 98 L1440 120 C 900 132, 420 140, 0 150 Z" fill="#070809"/>
       <path d="M0 140 C 420 124, 900 120, 1440 108" fill="none" stroke="#FFC531" stroke-width="3" stroke-dasharray="22 20"/>
     </svg>
-    <img src="assets/mascot.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+    <img src="assets/mascot.webp" alt="" width="900" height="700" loading="lazy" decoding="async">
   </div>
   <div class="wrap foot">
     <div>
