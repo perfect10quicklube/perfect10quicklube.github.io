@@ -12,15 +12,27 @@ rebuild. It is the last step in the build for that reason.
 import base64, hashlib, pathlib, re, sys
 
 OUT = pathlib.Path(sys.argv[1])
-SCRIPT = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", re.S)
+SCRIPT = re.compile(r"<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>", re.S)
+TYPE = re.compile(r"""\btype\s*=\s*["']?([^"'\s>]+)""", re.I)
+# A script the browser never executes, such as the structured data block, is
+# not covered by script-src. Hashing it would only churn the policy every time
+# a price or an answer on the page changes.
+RUNS = {"", "text/javascript", "application/javascript", "module",
+        "text/ecmascript", "application/ecmascript"}
+
+
+def executable(attrs):
+    found = TYPE.search(attrs)
+    return (found.group(1).lower() if found else "") in RUNS
 
 hashes, pages = {}, 0
 for page in sorted(OUT.glob("*.html")):
     # Text mode normalises line endings to LF, which is what is served.
     text = page.read_text(encoding="utf-8")
-    found = SCRIPT.findall(text)
     pages += 1
-    for body in found:
+    for attrs, body in SCRIPT.findall(text):
+        if not executable(attrs):
+            continue
         digest = base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode()
         hashes.setdefault(f"'sha256-{digest}'", []).append(page.name)
 
