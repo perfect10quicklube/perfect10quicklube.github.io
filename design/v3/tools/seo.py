@@ -142,7 +142,7 @@ HEAD = f"""<meta name="description" content="{DESC}">
 s = re.sub(r"\n<!-- seo:start -->.*?<!-- seo:end -->", "", s, flags=re.S)
 one('<meta name="color-scheme" content="light dark">',
     '<meta name="color-scheme" content="light dark">\n<!-- seo:start -->\n' + HEAD + '\n<!-- seo:end -->',
-    "head: description, canonical, sharing cards, theme colour")
+    "head: description, canonical, sharing cards, theme color")
 
 # ── 3. Structured data ──────────────────────────────────────────────────
 s = re.sub(r'\n<script type="application/ld\+json">.*?</script>', "", s, flags=re.S)

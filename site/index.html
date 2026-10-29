@@ -137,7 +137,7 @@
   section { position: relative; padding: clamp(70px, 9vw, 120px) 0; scroll-margin-top: 70px; }
   .soft { background: var(--soft); }
   .center { text-align: center; }
-  /* gentle day/night colour change */
+  /* gentle day/night color change */
   body, .soft, .card-like, header.site { transition: background-color .6s ease, color .6s ease; }
   @media (prefers-reduced-motion: reduce) { body, .soft, .card-like, header.site { transition: none; } }
 
@@ -240,7 +240,7 @@
   .scene svg.land { position: absolute; inset: 0; width: 100%; height: 100%; }
   .scene svg.land path { transition: fill .8s ease; }
   /* The wing sweeps a long way left of the bird, so the art starts well
-     clear of the Coupons button rather than at the centre line. */
+     clear of the Coupons button rather than at the center line. */
   .runner { position: absolute; z-index: 3; width: clamp(250px, 30vw, 420px); left: 50%; bottom: 20%; }
 
   /* Stats band */
@@ -311,7 +311,7 @@
   .ldr .rate { text-align: right; }
   .ldr .rate .price { font-size: 34px; }
 
-  /* ================= AMSOIL process (transmission) ================= */
+  /* ================= Transmission rundown ================= */
   .tx-card { background: var(--card); border-radius: 32px; box-shadow: var(--shadow); padding: clamp(14px, 3vw, 30px); }
   svg.diagram { display: block; width: 100%; height: auto; }
   .case { fill: var(--case); stroke: var(--edge); stroke-width: 2; }
@@ -1331,7 +1331,7 @@
      "name": "Do I need an appointment for an oil change?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. We don’t take appointments. We’re walk-ins only, first come, first served. Most oil changes are completed in under 30 minutes, though wait times can be longer depending on your service or during peak hours. The one exception is light-duty repair, which is booked by appointment only."
+      "text": "No. We don’t take appointments. We’re walk-ins only, first come, first served. Most oil changes are completed in under 20 minutes, though wait times can be longer depending on your service or during peak hours. The one exception is light-duty repair, which is booked by appointment only."
      }
     },
     {
@@ -1397,7 +1397,7 @@
 
 <header class="site">
   <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Perfect “10” Quick Lube home"><img src="assets/p10-logo.png" alt="Perfect “10” Quick Lube" width="900" height="300" fetchpriority="high" decoding="async"></a>
+    <a class="logo" href="#top" aria-label="Perfect “10” Quick Lube home"><img src="assets/p10-logo.png" alt="Perfect “10” Quick Lube" width="900" height="298" fetchpriority="high" decoding="async"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="main" id="nav" aria-label="Main">
       <ul>
@@ -1449,7 +1449,7 @@
           <rect x="20" y="16" width="480" height="236" rx="118" fill="#D7191F"/>
         </g>
         <rect x="52" y="44" width="416" height="180" rx="90" fill="#FFF6E6"/>
-        <image href="assets/p10-logo.png" x="94" y="74" width="333" height="111"/>
+        <image href="assets/p10-logo.png" x="93" y="74" width="335" height="111"/>
         <rect class="bulbs chase" x="36" y="30" width="448" height="208" rx="104" stroke-width="9" stroke-dasharray="0 22"/>
         <path id="arrowPath" d="M150 357 C 232 357, 306 330, 326 262" fill="none"/>
         <text font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="17" letter-spacing="3" fill="#FFF6E6"><textPath href="#arrowPath" startOffset="6%">WALK-INS ONLY</textPath></text>
@@ -1512,7 +1512,7 @@
             <h3>Why AMSOIL?</h3>
             <p>It’s American innovation. They’re independently owned and formulate products based on performance, not price.</p>
           </div>
-          <a class="pill yellow" href="#amsoil-process">See the AMSOIL process</a>
+          <a class="pill yellow" href="#transmission">See the transmission rundown</a>
         </div>
         <figure class="ph-img bare film">
           <video src="assets/amsoil-gear-lube.mp4" poster="assets/amsoil-gear-lube-poster.jpg"
@@ -1616,10 +1616,10 @@
   </section>
 
   <!-- ============ AMSOIL PROCESS (transmission animation) ============ -->
-  <section id="amsoil-process" class="soft">
+  <section id="transmission" class="soft">
     <div class="wrap">
       <div class="center">
-        <p class="kick">The AMSOIL process</p>
+        <p class="kick">How it works</p>
         <h2 class="h2">Transmission service <em>rundown</em></h2>
         <p class="intro">Transmission drain &amp; fill starts at $199.99.</p>
       </div>
@@ -1730,7 +1730,7 @@
         </svg>
         <p class="kick">Perfect “10” Car Wash next door</p>
         <h2 class="h2">Half off the wash. <em>Every single service.</em></h2>
-        <p style="color:var(--ink-2);margin:0 0 18px">It is the building next door to us when you leave. Any service at the Perfect “10” Quick Lube comes with 50% off a full service wash if you head right over after your visit. Valid for 2 weeks after your service &amp; useable for any vehicle.</p>
+        <p style="color:var(--ink-2);margin:0 0 18px">It is the building next door to us when you leave. Any service at the Perfect “10” Quick Lube comes with 50% off a full service wash. Valid for 2 weeks after your service &amp; useable for any vehicle.</p>
         <span class="note">Applied at the counter after service</span>
       </div>
       <figure class="show" aria-roledescription="carousel" aria-label="Perfect “10” Car Wash next door">
@@ -1841,7 +1841,7 @@
         <p class="intro" style="margin-bottom:0">If you have more questions, call the shop. We would be happy to address them.</p>
       </div>
       <div class="faq">
-        <details open><summary>Do I need an appointment for an oil change?</summary><p>No. We don’t take appointments. We’re walk-ins only, first come, first served. Most oil changes are completed in under 30 minutes, though wait times can be longer depending on your service or during peak hours. The one exception is light-duty repair, which is booked by appointment only.</p></details>
+        <details open><summary>Do I need an appointment for an oil change?</summary><p>No. We don’t take appointments. We’re walk-ins only, first come, first served. Most oil changes are completed in under 20 minutes, though wait times can be longer depending on your service or during peak hours. The one exception is light-duty repair, which is booked by appointment only.</p></details>
         <details><summary>How much does an oil change cost?</summary><p>Pricing depends on vehicle and oil type. Standard, synthetic blend, or full synthetic AMSOIL. We’ll always confirm the exact price with you before starting any work.</p></details>
         <details><summary>Do you use AMSOIL synthetic oil?</summary><p>Yes. We’re a licensed AMSOIL dealer and offer their full synthetic lubricants &amp; additives, known as “The First in Synthetics,” on all synthetic oil changes.</p></details>
         <details><summary>What forms of payment do you accept?</summary><p>We take all credit cards, Apple Pay, cash and local checks. We do not accept EBT, WEX cards, Bitcoin or Monopoly Money.</p></details>
@@ -1862,7 +1862,7 @@
         <div class="ctas">
           <a class="pill red" href="tel:+17637835700">(763) 783-5700</a>
           <a class="pill line" href="#faq">Read the FAQs</a>
-          <a class="pill line" href="#amsoil-process">The AMSOIL process</a>
+          <a class="pill line" href="#transmission">Transmission rundown</a>
         </div>
       </div>
       <div class="hours">
@@ -1891,7 +1891,7 @@
   </div>
   <div class="wrap foot">
     <div>
-      <span class="logo" style="display:inline-block"><img src="assets/p10-logo.png" alt="Perfect “10” Quick Lube" width="900" height="300" loading="lazy" decoding="async"></span>
+      <span class="logo" style="display:inline-block"><img src="assets/p10-logo.png" alt="Perfect “10” Quick Lube" width="900" height="298" loading="lazy" decoding="async"></span>
     </div>
     <div><h4>The shop</h4><ul><li><a href="#services">Services</a></li><li><a href="#coupons">Coupons</a></li><li><a href="#process">Our Process</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQs</a></li></ul></div>
     <div><h4>Find us</h4><ul><li>1001 County Rd 10 NE</li><li>Spring Lake Park, MN 55432</li><li><a href="tel:+17637835700">(763) 783-5700</a></li></ul></div>
@@ -1923,10 +1923,10 @@
     btn.addEventListener('click', function () { btn.setAttribute('aria-expanded', nav.classList.toggle('open')); });
     nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
 
-    /* AMSOIL process diagram */
+    /* transmission diagram */
     var STEPS = {
       1: ['Out with the old', 'We drain the old fluid from the pan. Heat breaks transmission fluid down over time, and worn fluid stops protecting the clutches and gears the way it should.'],
-      2: ['In with AMSOIL', 'Fresh AMSOIL transmission fluid goes in by hand, through the dipstick tube with a funnel, measured as we pour.'],
+      2: ['In with the new', 'Fresh spec approved transmission fluid goes in by hand, through the dipstick tube with a funnel, measured as we pour.'],
       3: ['Through the whole system', 'With the engine running, the pump sends the new fluid through the torque converter, the valve body, the clutches and gears, and out to the cooler in the radiator before it returns to the pan.'],
       4: ['Checked by hand', 'With the transmission warm, we read the level on the dipstick and top off until it sits right in the hot range.']
     };

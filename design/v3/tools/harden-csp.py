@@ -27,7 +27,7 @@ def executable(attrs):
 
 hashes, pages = {}, 0
 for page in sorted(OUT.glob("*.html")):
-    # Text mode normalises line endings to LF, which is what is served.
+    # Text mode normalizes line endings to LF, which is what is served.
     text = page.read_text(encoding="utf-8")
     pages += 1
     for attrs, body in SCRIPT.findall(text):

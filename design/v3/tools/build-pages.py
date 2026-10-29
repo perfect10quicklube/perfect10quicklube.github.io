@@ -234,7 +234,7 @@ ACCESSIBILITY = f"""    <p class="kick">Perfect “10” Quick Lube</p>
 
     <h2>What we have done</h2>
     <ul>
-      <li>Text and buttons are sized and coloured for strong contrast against the
+      <li>Text and buttons are sized and colored for strong contrast against the
       background, in both the day and the night look.</li>
       <li>Everything works with a keyboard alone, and the item you are on is clearly
       outlined.</li>

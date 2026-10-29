@@ -11,7 +11,7 @@ DRY = "--write" not in sys.argv
 # ── JPEG ─────────────────────────────────────────────────────────────────
 # Drop EXIF and XMP (APP1), the Photoshop block that carries IPTC and the
 # edit history (APP13), and any free-text comment (COM). Keep JFIF (APP0),
-# the colour profile (APP2) and the Adobe colour-transform flag (APP14), or
+# the color profile (APP2) and the Adobe color-transform flag (APP14), or
 # the picture can come back looking different.
 JPEG_DROP = {0xE1, 0xED, 0xFE}
 
