@@ -21,8 +21,10 @@ SITE = "https://perfect10quicklube.com"
 # The shop's own list, in the order it was given, minus the repeat of Blaine.
 CITIES = ["Blaine", "Coon Rapids", "Fridley", "Anoka", "Mounds View", "New Brighton",
           "Shoreview", "Circle Pines", "Ham Lake", "Brooklyn Park"]
-DESC = ("Oil changes in Spring Lake Park, MN. Walk-ins only, first come first served. "
-        "AMSOIL full synthetic, a 15-point inspection every visit, and half off the car wash next door.")
+# Google cuts the snippet around 155 characters. At 171 the half-price car
+# wash, which is the strongest hook here, fell off the end.
+DESC = ("Oil changes in Spring Lake Park, MN. Walk-ins only, no appointment. "
+        "AMSOIL full synthetic, a 15-point inspection, and half off the car wash next door.")
 
 
 def one(old, new, note):
