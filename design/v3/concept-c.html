@@ -126,6 +126,17 @@
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; background: var(--page); color: var(--ink); font: 400 17.5px/1.65 "Figtree", system-ui, sans-serif; overflow-x: hidden; }
   img { display: block; max-width: 100%; height: auto; }
+  /* The mascot is Addie's own drawing. Taking pointer events away from it
+     removes right-click save, drag to the desktop and the long-press menu
+     on a phone, which is how a picture actually walks. Anyone who opens
+     the dev tools can still reach the file; this is friction, not a lock.
+     None of the three sit inside a link, so there is no interaction to lose. */
+  .runner, .peek, .foot-road img {
+    pointer-events: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
   a { color: inherit; }
   .wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
   :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 6px; }
@@ -1435,7 +1446,7 @@
         <path d="M-40 300 C 260 262, 520 240, 820 222 C 1060 208, 1260 196, 1480 186 L1480 216 C 1260 228, 1060 246, 840 268 C 600 292, 380 300, 300 300 Z" fill="var(--road)"/>
         <path d="M120 296 C 420 262, 700 244, 980 230 C 1180 220, 1320 212, 1460 204" fill="none" stroke="#FFC531" stroke-width="5" stroke-dasharray="30 26" stroke-linecap="round"/>
       </svg>
-      <img class="runner" src="assets/mascot.webp" alt="The Perfect “10” roadrunner mascot running with a jug of AMSOIL oil" width="900" height="700" decoding="async">
+      <img class="runner" draggable="false" src="assets/mascot.webp" alt="The Perfect “10” roadrunner mascot running with a jug of AMSOIL oil" width="900" height="700" decoding="async">
       <div class="season-ground" aria-hidden="true">
         <svg class="pumpkins" viewBox="0 0 240 130">
           <ellipse cx="86" cy="92" rx="54" ry="36" fill="#C8601A"/>
@@ -1749,7 +1760,7 @@
           <h2 class="h2">Nothing to print. <em>Nothing to clip.</em></h2>
           <p class="intro" style="margin-bottom:0">Eco friendly. Digital presentation is accepted. Simply present your coupon to the front desk from your phone.</p>
         </div>
-        <img class="peek" src="assets/mascot.webp" alt="" width="900" height="700" loading="lazy" decoding="async">
+        <img class="peek" draggable="false" src="assets/mascot.webp" alt="" width="900" height="700" loading="lazy" decoding="async">
       </div>
       <div class="cps">
         <div class="cp"><svg class="ring" aria-hidden="true"><rect class="bulbs" x="9" y="9" rx="18" stroke-width="7" stroke-dasharray="0 18"/></svg><span class="tag">DIESEL</span><span class="amt">$33 <small>off</small></span><h3>Diesel</h3><p>Oil, lube &amp; filters on diesel vehicles.</p></div>
@@ -1860,7 +1871,7 @@
       <path d="M0 132 C 420 112, 900 112, 1440 98 L1440 120 C 900 132, 420 140, 0 150 Z" fill="#070809"/>
       <path d="M0 140 C 420 124, 900 120, 1440 108" fill="none" stroke="#FFC531" stroke-width="3" stroke-dasharray="22 20"/>
     </svg>
-    <img src="assets/mascot.webp" alt="" width="900" height="700" loading="lazy" decoding="async">
+    <img draggable="false" src="assets/mascot.webp" alt="" width="900" height="700" loading="lazy" decoding="async">
   </div>
   <div class="wrap foot">
     <div>

@@ -289,3 +289,18 @@ for name, title, desc, robots, body in PAGES:
     (OUT / name).write_text(html, encoding="utf-8")
     print(f"  {name:22} {len(html):>6} bytes")
 print(f"\n{len(PAGES)} pages built to match the home page")
+
+# The sitemap's lastmod dates tell search engines when a page last changed.
+# Maintained by hand they go stale and start asserting something untrue, so
+# the build sets them instead.
+import datetime, re
+_today = datetime.date.today().isoformat()
+_sm = OUT / "sitemap.xml"
+if _sm.exists():
+    _xml = _sm.read_text(encoding="utf-8")
+    _new, _n = re.subn(r"<lastmod>[^<]*</lastmod>", f"<lastmod>{_today}</lastmod>", _xml)
+    if _new != _xml:
+        _sm.write_text(_new, encoding="utf-8")
+        print(f"sitemap: {_n} lastmod dates set to {_today}")
+    else:
+        print(f"sitemap: {_n} lastmod dates already {_today}")
