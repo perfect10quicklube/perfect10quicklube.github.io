@@ -402,6 +402,8 @@
 
   /* ================= Reviews ================= */
   .revs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 22px; margin-top: 40px; }
+  /* An odd card would sit alone at the left of the last row. Center it. */
+  .rev:nth-child(7) { grid-column: 2; }
   .rev { margin: 0; background: var(--card); border-radius: 28px; padding: 32px 28px 26px; box-shadow: var(--shadow); position: relative; display: flex; flex-direction: column; }
   .rev .q { position: absolute; top: -24px; left: 24px; width: 52px; height: 52px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font: 400 40px/1 var(--display); padding-top: 14px; }
   .rev .stars { color: var(--yellow); font-size: 18px; letter-spacing: 3px; margin: 6px 0 8px; }
@@ -472,6 +474,9 @@
     .cp, .cp:nth-child(4), .cp:nth-child(5) { grid-column: span 1; }
     .cp:nth-child(5) { grid-column: 1 / -1; }
     .revs { grid-template-columns: 1fr 1fr; }
+    /* Still centered on two columns: one cell wide, across both. The 11px
+       is half the 22px column gap. */
+    .rev:nth-child(7) { grid-column: 1 / -1; width: calc(50% - 11px); margin-inline: auto; }
     .foot { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 640px) {
@@ -1817,6 +1822,7 @@
         <figure class="rev wide-only"><span class="q" aria-hidden="true">“</span><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>I’ve been to a lot of quick oil change places and this place is by far the best. It used to be pretty close to me but i moved and go out of my way to still visit this place. Awesome oil change, awesome business, awesome team working here!</blockquote><figcaption>ISAIAH EVANS</figcaption></figure>
         <figure class="rev"><span class="q" aria-hidden="true">“</span><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>This was my second visit to Perfect “10” and both times was rewarded with prompt, courteous and professional service like in the olden days. Pricing is reasonable and the premises are well kept. I will definitely return for my quarterly oil changes.</blockquote><figcaption>THOMAS WRIGHT</figcaption></figure>
         <figure class="rev wide-only"><span class="q" aria-hidden="true">“</span><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>Quick, friendly service. Went there because I wanted to start using Amsoil in my wife’s car instead of the synthetic I had been using. Very pleased with service and the bonus half priced car wash offer (which is the only car wash my wife will use).</blockquote><figcaption>ALEX LITTMAN</figcaption></figure>
+        <figure class="rev"><span class="q" aria-hidden="true">“</span><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>Your guys here are always helpful and I feel I can trust the judgement about my cars. I bring all my cars here and have always been treated very well with respect you’t see at other places. Good business. Very good employees. Thank you!</blockquote><figcaption>JACKIE IMGRUND</figcaption></figure>
       </div>
       <div class="rev-links"><a class="pill line" href="https://share.google/kiN1NoE6MvJGNZvv7" target="_blank" rel="noopener noreferrer">Read more reviews</a></div>
     </div>
