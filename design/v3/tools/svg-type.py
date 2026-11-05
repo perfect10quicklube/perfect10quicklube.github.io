@@ -6,7 +6,7 @@ p = pathlib.Path(sys.argv[1])
 s = p.read_text(encoding="utf-8")
 
 swaps = [
-    ('font-family="Figtree, sans-serif"', 'font-family="Inter, system-ui, sans-serif"', 5),
+    ('font-family="Figtree, sans-serif"', 'font-family="Inter, system-ui, sans-serif"', 4),
     # The condensed display face sets smaller, the script face larger.
     ('font-family="Shrikhand, serif" font-size="88"', 'font-family="Staatliches, Impact, sans-serif" font-size="96"', 1),
     ('font-family="Shrikhand, serif" font-size="30"', 'font-family="Yellowtail, cursive" font-size="32"', 1),

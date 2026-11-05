@@ -24,7 +24,7 @@ CITIES = ["Blaine", "Coon Rapids", "Fridley", "Anoka", "Mounds View", "New Brigh
 # Google cuts the snippet around 155 characters. At 171 the half-price car
 # wash, which is the strongest hook here, fell off the end.
 DESC = ("Oil changes in Spring Lake Park, MN. Walk-ins only, no appointment. "
-        "AMSOIL full synthetic, a 15-point inspection, and half off the car wash next door.")
+        "AMSOIL full synthetic, a multi-point inspection, and half off the car wash next door.")
 
 
 def one(old, new, note):
@@ -160,7 +160,7 @@ s = re.sub(r"\n\n *<!-- area:start -->.*?<!-- area:end -->", "", s, flags=re.S)
 s = re.sub(r"\n *<p class=\"serving\">.*?</p>", "", s, flags=re.S)
 towns = ", ".join(["Spring Lake Park"] + CITIES[:-1]) + f" and {CITIES[-1]}"
 one('    <div class="fine">',
-    f'    <p class="serving">Also serving {towns}.</p>\n    <div class="fine">',
+    f'    <p class="serving">Serving {towns}.</p>\n    <div class="fine">',
     f"one footer line naming {len(CITIES) + 1} towns")
 
 # The inserted block brings its own leading newline on top of the one already

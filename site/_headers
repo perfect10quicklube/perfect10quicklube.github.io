@@ -9,7 +9,7 @@
 # served from this site, so default-src 'self' already covers them, and there
 # are no frames at all.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-8T8lvh0+BFhWiR8xCJzHo62bQqxXamuArC4w4b+U+vw=' 'sha256-W5bqHMOn13wxQdIupFSRrqXRgLCsLX/wIrkjmPrkjKk=' 'sha256-blTCFGIiyvILLBFHZIkQLkPJCOUs7qWCAmlDj/H9PCw=' 'sha256-gzUbIGbY8tGLqnbKEg/IBlumxkPSdrAQ9Si+bCyNjUE=' 'sha256-injKk/YBlo9fWKM+SgvsbfF+7A/W2U0mcoDdLdPxdPw=' 'sha256-m1X6DOWdtwvtFbCKi0v5OTUgS/I3BsgmCCssRwcG0tM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-8T8lvh0+BFhWiR8xCJzHo62bQqxXamuArC4w4b+U+vw=' 'sha256-Usz5HzRypb78IPv9vG1XLPhpswGYk4CP/PYTmXDQXV4=' 'sha256-W5bqHMOn13wxQdIupFSRrqXRgLCsLX/wIrkjmPrkjKk=' 'sha256-gzUbIGbY8tGLqnbKEg/IBlumxkPSdrAQ9Si+bCyNjUE=' 'sha256-injKk/YBlo9fWKM+SgvsbfF+7A/W2U0mcoDdLdPxdPw=' 'sha256-m1X6DOWdtwvtFbCKi0v5OTUgS/I3BsgmCCssRwcG0tM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
