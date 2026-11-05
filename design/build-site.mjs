@@ -169,7 +169,7 @@ if (offers.length < 20 || faq.length < 5) {
 const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Perfect+10+Quick+Lube+1001+County+Rd+10+Spring+Lake+Park+MN+55432";
 
 // One location — a single AutoRepair node with areaServed listing the
-// neighbouring cities customers drive in from, which is how you rank for those
+// neighboring cities customers drive in from, which is how you rank for those
 // towns without implying a branch there.
 const structuredData = {
   "@context": "https://schema.org",

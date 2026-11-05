@@ -1,5 +1,5 @@
 """Search engine work for v3: the head tags the preview never had, a band of
-neighbouring cities, and structured data built from the page's own prices so
+neighboring cities, and structured data built from the page's own prices so
 the two cannot drift apart.
 
 Safe to run again: it replaces its own blocks rather than stacking them up.
@@ -39,16 +39,24 @@ def one(old, new, note):
 def strip(t):
     # The AMSOIL badge is a label on the row, not part of the service name.
     t = re.sub(r'<span class="am-tag">.*?</span>', " ", t, flags=re.S)
+    # A row's note sits inside its name span, so the lazy match above it
+    # swallows the opening tag and the note text with it. Cut it off here or
+    # the offer reads "Diesel Fuel Filter Free one-step fuel cleaner with
+    # purchase" in the structured data.
+    t = re.split(r'<span class="note"', t)[0]
     return re.sub(r"\s+", " ", ht.unescape(re.sub(r"<[^>]+>", " ", t))).replace(" ", " ").strip()
 
 
 # ── 1. Read the page, so the markup below describes what is really there ──
 services = []
 oil = re.search(r'<ul class="oil">(.*?)</ul>', s, re.S)
-for li in re.findall(r"<li>(.*?)</li>", oil.group(1), re.S):
+# Rows in this list are oil changes unless they are marked as an add-on: an
+# upgrade is a real offer, but calling it an oil change would be a lie.
+for m in re.finditer(r"<li([^>]*)>(.*?)</li>", oil.group(1), re.S):
+    attrs, li = m.group(1), m.group(2)
     name = strip(re.search(r'<span class="nm">(.*?)<small>', li, re.S).group(1))
     price = re.search(r'<span class="price">([^<]*)', li).group(1).strip()
-    services.append((f"{name} oil change", price))
+    services.append((name if "addon" in attrs else f"{name} oil change", price))
 for block in re.findall(r'<div class="cat">(.*?)</div>', s, re.S):
     for li in re.findall(r"<li>(.*?)</li>", block, re.S):
         nm = re.match(r"<span>(.*?)</span>", li, re.S)
@@ -152,7 +160,7 @@ one("</head>", f'<script type="application/ld+json">\n{ld}\n</script>\n</head>',
     f"structured data: the shop, {len(services)} priced services, {len(faqs)} questions, "
     f"{len(CITIES) + 1} cities")
 
-# ── 4. The band of neighbouring towns ───────────────────────────────────
+# ── 4. The band of neighboring towns ───────────────────────────────────
 # An earlier draft gave the towns a band of their own. It was too much
 # furniture for a list of place names, so they now sit on one quiet line in
 # the footer, where a service area is the normal thing to find.
