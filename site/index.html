@@ -293,9 +293,9 @@
   .cat-note { margin: -6px 0 10px; font-size: 13.5px; color: var(--ink-2); }
   .dist { display: flex; align-items: center; gap: 14px; margin: 20px 0 24px; }
   .dist img { width: 108px; height: auto; flex: none; }
-  /* This block only ever sits on the navy panel, so it takes that panel's
-     body color. --ink-2 is a dark brown meant for the cream page. */
-  .dist span { font: 700 13px/1.35 var(--body); letter-spacing: .03em; color: #D3DAEA; max-width: 22ch; }
+  /* This block sits on the cream page now, not the navy panel, so it takes
+     the page own body color rather than the panel pale blue. */
+  .dist span { font: 700 13px/1.35 var(--body); letter-spacing: .03em; color: var(--ink-2); max-width: 32ch; }
   .am-badge img { height: 62px; width: auto; }
   .am .ph-img { aspect-ratio: 4 / 3.3; background: repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 14px, rgba(255,255,255,.1) 14px 28px); box-shadow: inset 0 0 0 2px rgba(255,255,255,.2); color: #C9D2E6; position: relative; }
   .am .ph-img span { color: #fff; }
@@ -1035,7 +1035,7 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "AMSOIL OE AMSOIL oil change"
+       "name": "Premium AMSOIL OE oil change"
       },
       "priceCurrency": "USD",
       "price": "139.99",
@@ -1047,7 +1047,7 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "AMSOIL XL / Signature AMSOIL oil change"
+       "name": "Premium AMSOIL XL/Signature oil change"
       },
       "priceCurrency": "USD",
       "price": "149.99",
@@ -1062,7 +1062,7 @@
        "name": "Premium Synthetic Oil Filter Upgrade"
       },
       "priceCurrency": "USD",
-      "price": "15",
+      "price": "75.99",
       "availableAtOrFrom": {
        "@id": "https://perfect10quicklube.com/#shop"
       }
@@ -1071,7 +1071,7 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "Radiator Flush"
+       "name": "Radiator Flush or Drain & Fill"
       },
       "priceCurrency": "USD",
       "price": "199.99",
@@ -1129,7 +1129,7 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "Synthetic Differential / Transfer Case Drain / Fill"
+       "name": "Synthetic Differential / Transfer Case Drain & Fill"
       },
       "priceCurrency": "USD",
       "price": "164.99",
@@ -1240,7 +1240,7 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "A/C Recharge (R134A)"
+       "name": "A/C Recharge (R134A only)"
       },
       "priceCurrency": "USD",
       "price": "199.99",
@@ -1375,7 +1375,19 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "Engine Degreasing / Battery Terminal Cleaning"
+       "name": "Engine Degreasing"
+      },
+      "priceCurrency": "USD",
+      "price": "29.99",
+      "availableAtOrFrom": {
+       "@id": "https://perfect10quicklube.com/#shop"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Battery Terminal Cleaning"
       },
       "priceCurrency": "USD",
       "price": "29.99",
@@ -1415,7 +1427,7 @@
      "name": "How much does an oil change cost?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Pricing depends on vehicle and oil type. Standard, synthetic blend, or full synthetic AMSOIL. We’ll always confirm the exact price with you before starting any work."
+      "text": "Pricing depends on vehicle, oil type and engine oil capacity."
      }
     },
     {
@@ -1423,7 +1435,7 @@
      "name": "Do you use AMSOIL synthetic oil?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. We’re a licensed AMSOIL dealer and offer their full synthetic lubricants & additives, known as “The First in Synthetics,” on all synthetic oil changes."
+      "text": "Yes. We’re a licensed AMSOIL dealer and offer their full synthetic lubricants & additives, known as “The First in Synthetics.” AMSOIL is a premium synthetic upgrade."
      }
     },
     {
@@ -1431,7 +1443,7 @@
      "name": "What forms of payment do you accept?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "We take all credit cards, Apple Pay, cash and local checks. We do not accept EBT, WEX cards, Bitcoin or Monopoly Money."
+      "text": "We take all credit cards, Apple Pay/Tap to Pay, cash and local checks. We do not accept EBT, WEX cards, Bitcoin or Monopoly Money."
      }
     },
     {
@@ -1447,7 +1459,7 @@
      "name": "Do you service transmissions and do maintenance inspections?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes, every visit includes a multi-point maintenance inspection, and we offer transmission fluid service, cabin and air filter replacement, and wiper blade installation."
+      "text": "Yes, every visit includes a multi-point maintenance inspection, and we offer transmission fluid services on most vehicles."
      }
     },
     {
@@ -1584,10 +1596,6 @@
             <h3>Why AMSOIL?</h3>
             <p>It’s American innovation. They’re independently owned and formulate products based on performance, not price.</p>
           </div>
-          <div class="dist">
-          <img src="assets/kath-logo.png" alt="Kath Fuel Oil Service" width="223" height="107" loading="lazy" decoding="async">
-          <span>Our distributor, Kath Fuel Oil Service</span>
-        </div>
         <a class="pill yellow" href="#transmission">See the transmission rundown</a>
         </div>
         <figure class="ph-img bare film">
@@ -1610,8 +1618,8 @@
         <h2 class="h2">What happens when <em>you arrive.</em></h2>
         <ol class="steps">
           <li><span class="badge">01</span><div><h3>Pull up to the stop sign</h3><p>Pull up to the stop sign and wait for a team member to greet you. If all three bays are full, the wait is usually the length of one oil change.</p></div></li>
-          <li><span class="badge">02</span><div><h3>Multi-point inspection</h3><p>We go over service intervals and maintenance including fluids for your vehicle, filters, wipers, light bulbs, battery and tire pressure. Our team will let you know what we found and what your options are.</p></div></li>
-          <li><span class="badge">03</span><div><h3>You leave with half off a full service wash next door</h3><p>Every service at the Perfect “10” Quick Lube comes with a half price offer for a full service car wash at our Perfect “10” Car Wash partner next door. One stop for an oil change and a wash.</p></div></li>
+          <li><span class="badge">02</span><div><h3>Multi-point inspection</h3><p>We go over service intervals and maintenance including: fluids, filters, wipers, light bulbs, battery and tire pressure. Our team will let you know what we found and what your options are.</p></div></li>
+          <li><span class="badge">03</span><div><h3>You leave with half off a full service wash next door</h3><p>Every service at the Perfect “10” Quick Lube comes with a half price discount for a full service car wash at our Perfect “10” Car Wash partner next door. One stop for an oil change and a wash.</p></div></li>
         </ol>
       </div>
     </div>
@@ -1622,7 +1630,11 @@
     <div class="wrap">
       <p class="kick">Services and pricing</p>
       <h2 class="h2">Everything we do, <em>and what it costs.</em></h2>
-      <p class="disc">We carry synthetic, synthetic blend and conventional to meet all factory specs. Prices are for most vehicles. A $3.99 environmental fee applies. Additional charges may apply for certain vehicles, parts or extra fluids. Every oil change includes our multi-point maintenance inspection at no extra cost.</p>
+      <p class="disc">We carry Full Synthetic, Premium Synthetic and Synthetic Blend Oil to meet all factory specs. Prices are for most vehicles. A $3.99 environmental fee applies. Additional charges may apply for certain vehicles, parts or extra fluids. Every oil change includes our multi-point maintenance inspection at no extra cost.</p>
+      <div class="dist">
+        <img src="assets/kath-logo.png" alt="Kath Fuel Oil Service" width="223" height="107" loading="lazy" decoding="async">
+        <span>Our distributor, Kath Fuel Oil Service</span>
+      </div>
 
       <div class="menu">
         <div class="menu-head"><b>Oil Changes</b><span>Up to 5 qt with filter · multi-point inspection included</span></div>
@@ -1630,9 +1642,9 @@
           <li><span class="nm">Synthetic Blend<small>Up to 5 qts with standard filter</small></span><span class="dots"></span><span class="price">$79.99<small>+TAX</small></span></li>
           <li><span class="nm">High Mileage<small>Up to 5 qts with standard filter</small></span><span class="dots"></span><span class="price">$89.99<small>+TAX</small></span></li>
           <li><span class="nm">Full Synthetic<small>Up to 5 qts with standard filter</small></span><span class="dots"></span><span class="price">$119.99<small>+TAX</small></span></li>
-          <li><span class="nm">AMSOIL OE<span class="am-tag" aria-hidden="true">AMSOIL</span><small>Up to 5 qts with standard filter</small></span><span class="dots"></span><span class="price">$139.99<small>+TAX</small></span></li>
-          <li><span class="nm">AMSOIL XL / Signature<span class="am-tag" aria-hidden="true">AMSOIL</span><small>Up to 5 qts with filter</small></span><span class="dots"></span><span class="price">$149.99<small>+TAX</small></span></li>
-          <li class="addon"><span class="nm">Premium Synthetic Oil Filter Upgrade<small>Diesel filter on 1 yr or newer, $75.99 +TAX</small></span><span class="dots"></span><span class="price">$15<small>+TAX</small></span></li>
+          <li><span class="nm">Premium AMSOIL OE<span class="am-tag" aria-hidden="true">AMSOIL</span><small>Up to 5 qts with standard filter</small></span><span class="dots"></span><span class="price">$139.99<small>+TAX</small></span></li>
+          <li><span class="nm">Premium AMSOIL XL/Signature<span class="am-tag" aria-hidden="true">AMSOIL</span><small>Up to 5 qts with filter</small></span><span class="dots"></span><span class="price">$149.99<small>+TAX</small></span></li>
+          <li class="addon"><span class="nm">Premium Synthetic Oil Filter Upgrade<small>Diesel filter on 1 yr or newer</small></span><span class="dots"></span><span class="price">$75.99<small>+TAX</small></span></li>
         </ul>
       </div>
 
@@ -1641,11 +1653,11 @@
           <h3>Fluids &amp; Drivetrain</h3>
             <p class="cat-note">All oils meet or exceed factory specifications.</p>
           <ul>
-            <li><span>Radiator Flush</span><span class="price">$199.99<small>+TAX +ENV FEE</small></span></li>
+            <li><span>Radiator Flush or Drain &amp; Fill</span><span class="price">$199.99<small>+TAX +ENV FEE</small></span></li>
             <li><span>Transmission Drain &amp; Fill<span class="note">Up to 5 qts, most vehicles</span></span><span class="price">From $199.99<small>+TAX +ENV FEE</small></span></li>
             <li><span>CVT Drain &amp; Fill<span class="note">Up to 5 qts</span></span><span class="price">$329.99<small>+TAX +ENV FEE</small></span></li>
             <li><span>Transmission Filter / Gasket Service<span class="note">Fluid, filter and gasket</span></span><span class="price">From $449.99<small>+TAX +ENV FEE</small></span></li>
-            <li><span>Synthetic Differential / Transfer Case Drain / Fill<span class="note">Up to 2 qt</span></span><span class="price">From $164.99<small>+TAX +ENV FEE</small></span></li>
+            <li><span>Synthetic Differential / Transfer Case Drain &amp; Fill<span class="note">Up to 2 qt</span></span><span class="price">From $164.99<small>+TAX +ENV FEE</small></span></li>
           </ul>
         </div>
         <div class="cat">
@@ -1663,11 +1675,11 @@
           <ul>
             <li><span>Engine Air Filter</span><span class="price">From $44.99<small>+TAX</small></span></li>
             <li><span>Cabin Air Filter</span><span class="price">From $79.99<small>+TAX</small></span></li>
-            <li><span>A/C Recharge (R134A)</span><span class="price">$199.99<small>+TAX</small></span></li>
+            <li><span>A/C Recharge (R134A only)</span><span class="price">$199.99<small>+TAX</small></span></li>
             <li><span>Rain-X Windshield Treatment</span><span class="price">$21.99<small>+TAX</small></span></li>
             <li><span>Wiper Blades, Conventional<span class="note">$40 a pair</span></span><span class="price">$19.99<small>PER BLADE</small></span></li>
             <li><span>Wiper Blades, Beam<span class="note">$60 a pair</span></span><span class="price">$29.99<small>PER BLADE</small></span></li>
-            <li><span>Temporary Tire Plug Service</span><span class="price">$39.99</span></li>
+            <li><span>Temporary Tire Plug Service</span><span class="price">$39.99<small>PER PLUG</small></span></li>
           </ul>
         </div>
         <div class="cat">
@@ -1675,10 +1687,11 @@
           <ul>
             <li><span>Mini Bulbs</span><span class="price">From $24.99<small>+TAX</small></span></li>
             <li><span>Headlight Bulbs<span class="note">Halogen only. HID bulbs from $125.99</span></span><span class="price">From $74.99<small>+TAX</small></span></li>
-            <li><span>Battery Install<span class="note">Purchase includes complimentary BSM reset. DieHard battery purchases come with a 3 yr. replacement warranty and 2 yr. roadside assistance.</span></span><span class="price">From $249.99<small>+TAX</small></span></li>
+            <li><span>Battery Install<span class="note">DieHard battery purchases come with a 3 yr. replacement warranty and 2 yr. roadside assistance. Purchase also includes complimentary BSM reset.</span></span><span class="price">From $249.99<small>+TAX</small></span></li>
             <li><span>Key Fob Battery</span><span class="price">$19.99<small>+TAX</small></span></li>
             <li><span>Lucas Oil / Transmission Stabilizer</span><span class="price">$27.99<small>+TAX</small></span></li>
-            <li><span>Engine Degreasing / Battery Terminal Cleaning</span><span class="price">$29.99</span></li>
+            <li><span>Engine Degreasing</span><span class="price">$29.99</span></li>
+            <li><span>Battery Terminal Cleaning</span><span class="price">$29.99</span></li>
           </ul>
         </div>
       </div>
@@ -1699,7 +1712,7 @@
       <div class="center">
         <p class="kick">How it works</p>
         <h2 class="h2">Transmission service <em>rundown</em></h2>
-        <p class="intro">Transmission drain &amp; fill from $199.99. Filter and gasket service from $449.99.</p>
+        <p class="intro">Transmission drain &amp; fill from $199.99.<br>Filter, fluid and gasket service from $449.99.</p>
       </div>
       <div class="tx-card">
         <svg class="diagram" id="dia" data-step="1" viewBox="0 0 920 510" role="img" aria-labelledby="dia-t">
@@ -1921,11 +1934,11 @@
       </div>
       <div class="faq">
         <details open><summary>Do I need an appointment for an oil change?</summary><p>No. We don’t take appointments. We’re walk-ins only, first come, first served. Most oil changes are completed in 20 min or less, though wait times can be longer depending on your service or during peak hours. The one exception is light-duty repair, which is booked by appointment only.</p></details>
-        <details><summary>How much does an oil change cost?</summary><p>Pricing depends on vehicle and oil type. Standard, synthetic blend, or full synthetic AMSOIL. We’ll always confirm the exact price with you before starting any work.</p></details>
-        <details><summary>Do you use AMSOIL synthetic oil?</summary><p>Yes. We’re a licensed AMSOIL dealer and offer their full synthetic lubricants &amp; additives, known as “The First in Synthetics,” on all synthetic oil changes.</p></details>
-        <details><summary>What forms of payment do you accept?</summary><p>We take all credit cards, Apple Pay, cash and local checks. We do not accept EBT, WEX cards, Bitcoin or Monopoly Money.</p></details>
+        <details><summary>How much does an oil change cost?</summary><p>Pricing depends on vehicle, oil type and engine oil capacity.</p></details>
+        <details><summary>Do you use AMSOIL synthetic oil?</summary><p>Yes. We’re a licensed AMSOIL dealer and offer their full synthetic lubricants &amp; additives, known as “The First in Synthetics.” AMSOIL is a premium synthetic upgrade.</p></details>
+        <details><summary>What forms of payment do you accept?</summary><p>We take all credit cards, Apple Pay/Tap to Pay, cash and local checks. We do not accept EBT, WEX cards, Bitcoin or Monopoly Money.</p></details>
         <details><summary>Is the shop wheelchair accessible?</summary><p>Yes. The shop is wheelchair friendly and accessible. If you need anything during your visit, just let a team member know.</p></details>
-        <details><summary>Do you service transmissions and do maintenance inspections?</summary><p>Yes, every visit includes a multi-point maintenance inspection, and we offer transmission fluid service, cabin and air filter replacement, and wiper blade installation.</p></details>
+        <details><summary>Do you service transmissions and do maintenance inspections?</summary><p>Yes, every visit includes a multi-point maintenance inspection, and we offer transmission fluid services on most vehicles.</p></details>
         <details><summary>How does the half-price car wash work?</summary><p>Any service at Perfect “10” Quick Lube takes half off a full service car wash at the Perfect “10” Car Wash next door. Ask a team member how it works after your next service.</p></details>
       </div>
     </div>
@@ -1973,7 +1986,7 @@
     </div>
     <div><h4>The shop</h4><ul><li><a href="#services">Services</a></li><li><a href="#coupons">Coupons</a></li><li><a href="#process">Our Process</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQs</a></li></ul></div>
     <div><h4>Find us</h4><ul><li>1001 County Rd 10 NE</li><li>Spring Lake Park, MN 55432</li><li><a href="tel:+17637835700">(763) 783-5700</a></li></ul></div>
-    <p class="serving">Serving Spring Lake Park, Blaine, Coon Rapids, Fridley, Anoka, Mounds View, New Brighton, Shoreview, Circle Pines, Ham Lake and Brooklyn Park.</p>
+    <p class="serving">Serving Spring Lake Park, Blaine, Coon Rapids, Fridley, Anoka, Mounds View, New Brighton, Shoreview, Circle Pines, Ham Lake, Brooklyn Park &amp; all surrounding cities.</p>
     <div class="fine"><span>© Perfect “10” Quick Lube</span><span><button class="motion-btn" type="button" role="switch" aria-checked="true"><span class="motion-dot" aria-hidden="true"></span>Animations <b>on</b></button></span><span><a href="/privacy">Privacy</a> · <a href="/accessibility">Accessibility</a></span></div>
   </div>
 </footer>

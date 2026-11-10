@@ -38,7 +38,9 @@ def one(old, new, note):
 
 def strip(t):
     # The AMSOIL badge is a label on the row, not part of the service name.
-    t = re.sub(r'<span class="am-tag">.*?</span>', " ", t, flags=re.S)
+    # [^>]* because the badge also carries aria-hidden. Without it the badge
+    # text slipped into the name and the offer read "Premium AMSOIL OE AMSOIL".
+    t = re.sub(r'<span class="am-tag"[^>]*>.*?</span>', " ", t, flags=re.S)
     # A row's note sits inside its name span, so the lazy match above it
     # swallows the opening tag and the note text with it. Cut it off here or
     # the offer reads "Diesel Fuel Filter Free one-step fuel cleaner with
@@ -166,9 +168,12 @@ one("</head>", f'<script type="application/ld+json">\n{ld}\n</script>\n</head>',
 # the footer, where a service area is the normal thing to find.
 s = re.sub(r"\n\n *<!-- area:start -->.*?<!-- area:end -->", "", s, flags=re.S)
 s = re.sub(r"\n *<p class=\"serving\">.*?</p>", "", s, flags=re.S)
-towns = ", ".join(["Spring Lake Park"] + CITIES[:-1]) + f" and {CITIES[-1]}"
+# The list ends open rather than closed: the shop serves plenty of towns not
+# worth naming one by one, and a reader from one of them should not come away
+# thinking the shop is not for them.
+towns = ", ".join(["Spring Lake Park"] + CITIES)
 one('    <div class="fine">',
-    f'    <p class="serving">Serving {towns}.</p>\n    <div class="fine">',
+    f'    <p class="serving">Serving {towns} &amp; all surrounding cities.</p>\n    <div class="fine">',
     f"one footer line naming {len(CITIES) + 1} towns")
 
 # The inserted block brings its own leading newline on top of the one already
