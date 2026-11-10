@@ -11,7 +11,7 @@ import pathlib, sys
 
 OUT = pathlib.Path(sys.argv[1])
 UPDATED = "October 24, 2026"
-PHONE = "(763) 783-5700"
+PHONE = "763-783-5700"
 TEL = "tel:+17637835700"
 ADDRESS = "1001 County Rd 10 NE, Spring Lake Park, MN 55432"
 
