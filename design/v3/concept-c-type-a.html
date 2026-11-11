@@ -160,10 +160,10 @@
   .h2 em::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: .02em; height: .15em; background: var(--yellow); border-radius: 50%; z-index: -1; transform: rotate(-1.5deg); }
   .intro { margin: 0 0 36px; max-width: 60ch; color: var(--ink-2); font-size: 18.5px; }
   .center .intro { margin-inline: auto; }
-  /* Sits with the prices it qualifies, but reads as the footnote it is. */
-  /* --ph is only safe on the white card; on the softer section background it
-     measures 4.38:1. The smaller size is what marks this as a footnote. */
-  .qual { display: inline-block; margin-top: 8px; font-size: 15px; color: var(--ink-2); }
+  /* Sits under the heading it qualifies, above the prices, so it reads as a
+     note on the walkthrough rather than fine print on the money. --ph would be
+     the obvious colour but measures 4.38:1 on the softer section background. */
+  .qual { margin: -10px 0 16px; font-size: 15px; color: var(--ink-2); }
 
   /* Pills */
   .pill {
@@ -1733,7 +1733,8 @@
       <div class="center">
         <p class="kick">How it works</p>
         <h2 class="h2">Transmission service <em>rundown</em></h2>
-        <p class="intro">Transmission drain &amp; fill from $199.99.<br>Filter, fluid and gasket service from $449.99.<br><span class="qual">For most vehicles.</span></p>
+        <p class="qual">For most vehicles.</p>
+        <p class="intro">Transmission drain &amp; fill from $199.99.<br>Filter, fluid and gasket service from $449.99.</p>
       </div>
       <div class="tx-card">
         <svg class="diagram" id="dia" data-step="1" viewBox="0 0 920 510" role="img" aria-labelledby="dia-t">
