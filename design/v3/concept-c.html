@@ -318,7 +318,7 @@
   /* Fills down the left column and then down the right, so the markup order is
      the reading order on a phone too. Three rows is the whole list: a seventh
      item would open an implicit third column. */
-  .oil { list-style: none; margin: 0; padding: 6px 34px 4px; display: grid;
+  .oil { list-style: none; margin: 0; padding: 6px 34px 22px; display: grid;
          grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto);
          grid-auto-flow: column; gap: 0 46px; }
   /* The rule at the foot of each column would butt against the card edge. */
@@ -329,22 +329,12 @@
   .oil .dots { border-bottom: 2px dotted var(--line); transform: translateY(-6px); }
   .price { font: 400 28px/1 "Shrikhand", serif; color: var(--red); white-space: nowrap; text-align: right; }
   .price small { display: block; font: 800 10.5px/1.2 "Figtree", sans-serif; letter-spacing: .12em; color: var(--ph); margin-top: 4px; }
-  /* A price exception is easy to miss in a row's small print, so it gets a panel.
-     It sits inside the row it belongs to and spans that row's three columns: at
-     the foot of the card it read as a footnote on every price above it. The
-     amber is laid over whatever the card is, so it tints cream in the day and
-     warm brown at night. */
-  /* Repeats the list's two columns so the note can hang under the right one,
-     below the row it belongs to. Inside the list it either stretched that row
-     taller than its neighbour or, as a seventh item, gave the grid a fourth
-     row and re-dealt the whole list. */
-  .oil-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 0 46px; padding: 0 34px 22px; }
-  .oil-foot .row-note { grid-column: 2; margin: 0; }
-  .row-note { display: flex; align-items: center; gap: 9px; width: fit-content;
-    padding: 5px 13px 5px 5px; background: rgba(255, 197, 49, .18); border-radius: 999px;
-    font: 600 13.5px/1.4 "Figtree", sans-serif; color: var(--ink); }
-  .row-note b { flex: none; background: var(--yellow); color: #2A2118; border-radius: 999px;
-    padding: 4px 9px; font: 800 10px/1 "Figtree", sans-serif; letter-spacing: .13em; text-transform: uppercase; }
+  /* The list carries one price exception. Standing apart from the rows it kept
+     needing scaffolding to point back at the row it belonged to, and it left
+     that row a different height from its neighbour either way. On the row's own
+     description line every row is level again, and the weight is what keeps the
+     figure from being missed. */
+  .oil .nm small b { font-weight: 800; color: var(--ink); }
   .am-tag { display: inline-block; margin-left: 8px; vertical-align: 2px; background: var(--navy); color: #fff; font: 800 10.5px/1 "Figtree", sans-serif; letter-spacing: .14em; padding: 5px 9px; border-radius: 999px; }
 
   .cats { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
@@ -520,10 +510,6 @@
        the note simply follows the row it belongs to. */
     .oil li:nth-child(3n) { border-bottom: 1px solid var(--line); }
     .oil li:last-child { border-bottom: 0; }
-    /* One column from here down, so the note simply follows the list. The
-       side padding still matches the list, which only narrows on a phone. */
-    .oil-foot { grid-template-columns: 1fr; }
-    .oil-foot .row-note { grid-column: auto; }
     .cats { grid-template-columns: 1fr; }
     .tx-steps { grid-template-columns: 1fr 1fr; }
     .cps { grid-template-columns: 1fr 1fr; }
@@ -563,13 +549,7 @@
     .am .swoosh { display: none; }
     .steps li { grid-template-columns: 56px 1fr; }
     .steps .badge { width: 52px; height: 52px; font-size: 21px; }
-    .oil { padding: 6px 20px 4px; }
-    .oil-foot { padding: 0 20px 20px; }
-    /* Stacks on a phone: the tag sits over the sentence rather than beside it,
-       and nothing in the list drops below 14px in a hand. */
-    .row-note { flex-direction: column; align-items: flex-start; gap: 8px;
-      border-radius: 14px; padding: 9px 13px; font-size: 14px; }
-    .row-note b { font-size: 11px; }
+    .oil { padding: 6px 20px 20px; }
     .cat { padding: 22px 20px 18px; }
     .cat li { flex-direction: column; gap: 4px; }
     .cat .price { text-align: left; }
@@ -1653,9 +1633,8 @@
           <li><span class="nm">High Mileage<small>Up to 5 qts with standard filter</small></span><span class="dots"></span><span class="price">$89.99<small>+TAX</small></span></li>
           <li><span class="nm">Premium AMSOIL OE<span class="am-tag" aria-hidden="true">AMSOIL</span><small>Up to 5 qts with standard filter</small></span><span class="dots"></span><span class="price">$139.99<small>+TAX</small></span></li>
           <li><span class="nm">Premium AMSOIL XL/Signature<span class="am-tag" aria-hidden="true">AMSOIL</span><small>Up to 5 qts with standard filter. Premium recommended.</small></span><span class="dots"></span><span class="price">$149.99<small>+TAX</small></span></li>
-          <li class="addon"><span class="nm">Premium Synthetic Oil Filter Upgrade</span><span class="dots"></span><span class="price">$15.00<small>+TAX</small></span></li>
+          <li class="addon"><span class="nm">Premium Synthetic Oil Filter Upgrade<small>Diesel filter on 1 yr or newer, <b>$75.99 +TAX</b>.</small></span><span class="dots"></span><span class="price">$15.00<small>+TAX</small></span></li>
         </ul>
-        <div class="oil-foot"><p class="row-note"><b>Diesel</b>Diesel filters on vehicles 1 year or newer are $75.99 +TAX.</p></div>
       </div>
 
       <div class="cats">
