@@ -45,7 +45,7 @@ def strip(t):
     # swallows the opening tag and the note text with it. Cut it off here or
     # the offer reads "Diesel Fuel Filter Free one-step fuel cleaner with
     # purchase" in the structured data.
-    t = re.split(r'<span class="note"', t)[0]
+    t = re.split(r'<span class="(?:row-)?note"', t)[0]
     return re.sub(r"\s+", " ", ht.unescape(re.sub(r"<[^>]+>", " ", t))).replace(" ", " ").strip()
 
 
@@ -56,7 +56,15 @@ oil = re.search(r'<ul class="oil">(.*?)</ul>', s, re.S)
 # upgrade is a real offer, but calling it an oil change would be a lie.
 for m in re.finditer(r"<li([^>]*)>(.*?)</li>", oil.group(1), re.S):
     attrs, li = m.group(1), m.group(2)
-    name = strip(re.search(r'<span class="nm">(.*?)<small>', li, re.S).group(1))
+    # Stop at the sub-line, or at the end of the name span when a row has no
+    # sub-line. The dots span is what always follows the name, and matching on
+    # it steps over the AMSOIL badge's own </span>: stopping at the first
+    # </span> left the badge half-captured and the offer read
+    # "Premium AMSOIL OE AMSOIL oil change".
+    named = re.search(r'<span class="nm">(.*?)(?:<small>|</span><span class="dots">)', li, re.S)
+    if not named:
+        continue                      # a note row, not a service
+    name = strip(named.group(1))
     price = re.search(r'<span class="price">([^<]*)', li).group(1).strip()
     services.append((name if "addon" in attrs else f"{name} oil change", price))
 for block in re.findall(r'<div class="cat">(.*?)</div>', s, re.S):
@@ -65,6 +73,12 @@ for block in re.findall(r'<div class="cat">(.*?)</div>', s, re.S):
         pr = re.search(r'<span class="price">([^<]*)', li)
         if nm and pr:
             services.append((strip(nm.group(1)), pr.group(1).strip()))
+# A name that carries a price or a stray badge means the markup moved under the
+# patterns above. Both have happened; neither announced itself.
+for _n, _p in services:
+    if "$" in _n or re.search(r"AMSOIL.*AMSOIL", _n):
+        sys.exit(f"service name looks wrong: {_n!r} (from {_p})")
+
 # Read the hourly row's name off the page too, rather than spelling it here.
 ldr = re.search(r'<div class="ldr">.*?<h3>(.*?)</h3>.*?<div class="rate"><span class="price">([^<]*)', s, re.S)
 if ldr:
