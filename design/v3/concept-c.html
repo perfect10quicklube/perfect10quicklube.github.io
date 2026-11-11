@@ -155,6 +155,10 @@
   .h2 em::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: .02em; height: .15em; background: var(--yellow); border-radius: 50%; z-index: -1; transform: rotate(-1.5deg); }
   .intro { margin: 0 0 36px; max-width: 60ch; color: var(--ink-2); font-size: 18.5px; }
   .center .intro { margin-inline: auto; }
+  /* Sits with the prices it qualifies, but reads as the footnote it is. */
+  /* --ph is only safe on the white card; on the softer section background it
+     measures 4.38:1. The smaller size is what marks this as a footnote. */
+  .qual { display: inline-block; margin-top: 8px; font-size: 15px; color: var(--ink-2); }
 
   /* Pills */
   .pill {
@@ -311,16 +315,28 @@
   .menu-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 22px; background: var(--card); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
   .menu-head b { display: block; font: 400 clamp(28px, 3.4vw, 40px)/1 "Shrikhand", serif; }
   .menu-head span { display: block; margin-top: 8px; font: 800 12.5px/1.3 "Figtree", sans-serif; letter-spacing: .18em; text-transform: uppercase; opacity: .92; }
-  .oil { list-style: none; margin: 0; padding: 6px 34px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 46px; }
-  /* Nothing follows the list now, so the final row's rule would butt against
-     the card edge. Two columns means the last row is the last two items. */
-  .oil li:nth-last-child(-n+2) { border-bottom: 0; }
+  /* Fills down the left column and then down the right, so the markup order is
+     the reading order on a phone too. Three rows is the whole list: a seventh
+     item would open an implicit third column. */
+  .oil { list-style: none; margin: 0; padding: 6px 34px 10px; display: grid;
+         grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto);
+         grid-auto-flow: column; gap: 0 46px; }
+  /* The rule at the foot of each column would butt against the card edge. */
+  .oil li:nth-child(3n) { border-bottom: 0; }
   .oil li { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .oil .nm { font: 800 19px/1.2 "Figtree", sans-serif; }
   .oil .nm small { display: block; font-weight: 500; font-size: 14px; color: var(--ph); margin-top: 3px; }
   .oil .dots { border-bottom: 2px dotted var(--line); transform: translateY(-6px); }
   .price { font: 400 28px/1 "Shrikhand", serif; color: var(--red); white-space: nowrap; text-align: right; }
   .price small { display: block; font: 800 10.5px/1.2 "Figtree", sans-serif; letter-spacing: .12em; color: var(--ph); margin-top: 4px; }
+  /* A price exception is easy to miss in a row's small print, so it gets a
+     panel of its own at the foot of the card. The amber is laid over whatever
+     the card is, so it tints cream in the day and warm brown at night. */
+  .menu-note { display: flex; align-items: center; gap: 12px; margin: 0 34px 24px;
+    padding: 13px 16px; background: rgba(255, 197, 49, .18); border-radius: 14px;
+    font: 600 15px/1.45 "Figtree", sans-serif; color: var(--ink); }
+  .menu-note b { flex: none; background: var(--yellow); color: #2A2118; border-radius: 999px;
+    padding: 6px 11px; font: 800 11px/1 "Figtree", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
   .am-tag { display: inline-block; margin-left: 8px; vertical-align: 2px; background: var(--navy); color: #fff; font: 800 10.5px/1 "Figtree", sans-serif; letter-spacing: .14em; padding: 5px 9px; border-radius: 999px; }
 
   .cats { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
@@ -491,9 +507,11 @@
     .hero-grid, .am, .proc, .wash, .about, .close { grid-template-columns: 1fr; }
     .arrow-sign { margin: 0 auto; max-width: 420px; }
     .runner { left: 26%; }
-    .oil { grid-template-columns: 1fr; }
-    /* One column, so only the final item ends the list. */
-    .oil li:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+    .oil { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+    /* One column now, so the foot of each former column is mid-list again and
+       only the very last item ends it. */
+    .oil li:nth-child(3n) { border-bottom: 1px solid var(--line); }
+    .oil li:last-child { border-bottom: 0; }
     .cats { grid-template-columns: 1fr; }
     .tx-steps { grid-template-columns: 1fr 1fr; }
     .cps { grid-template-columns: 1fr 1fr; }
@@ -533,7 +551,9 @@
     .am .swoosh { display: none; }
     .steps li { grid-template-columns: 56px 1fr; }
     .steps .badge { width: 52px; height: 52px; font-size: 21px; }
-    .oil { padding: 6px 20px 20px; }
+    .oil { padding: 6px 20px 6px; }
+    /* Stacks on a phone: the tag sits over the sentence rather than beside it. */
+    .menu-note { flex-direction: column; align-items: flex-start; gap: 9px; margin: 0 20px 20px; }
     .cat { padding: 22px 20px 18px; }
     .cat li { flex-direction: column; gap: 4px; }
     .cat .price { text-align: left; }
@@ -984,10 +1004,10 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "High Mileage oil change"
+       "name": "Full Synthetic oil change"
       },
       "priceCurrency": "USD",
-      "price": "89.99",
+      "price": "119.99",
       "availableAtOrFrom": {
        "@id": "https://perfect10quicklube.com/#shop"
       }
@@ -996,10 +1016,10 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "Full Synthetic oil change"
+       "name": "High Mileage oil change"
       },
       "priceCurrency": "USD",
-      "price": "119.99",
+      "price": "89.99",
       "availableAtOrFrom": {
        "@id": "https://perfect10quicklube.com/#shop"
       }
@@ -1035,7 +1055,7 @@
        "name": "Premium Synthetic Oil Filter Upgrade"
       },
       "priceCurrency": "USD",
-      "price": "75.99",
+      "price": "15.00",
       "availableAtOrFrom": {
        "@id": "https://perfect10quicklube.com/#shop"
       }
@@ -1102,7 +1122,7 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "Synthetic Differential / Transfer Case Drain & Fill"
+       "name": "Differential / Transfer Case Drain & Fill"
       },
       "priceCurrency": "USD",
       "price": "164.99",
@@ -1610,15 +1630,16 @@
       </div>
 
       <div class="menu">
-        <div class="menu-head"><b>Oil Changes</b><span>Up to 5 qt with filter · multi-point inspection included</span></div>
+        <div class="menu-head"><b>Oil Changes</b><span>Up to 5 qts with filter · multi-point inspection included</span></div>
         <ul class="oil">
           <li><span class="nm">Synthetic Blend<small>Up to 5 qts with standard filter</small></span><span class="dots"></span><span class="price">$79.99<small>+TAX</small></span></li>
-          <li><span class="nm">High Mileage<small>Up to 5 qts with standard filter</small></span><span class="dots"></span><span class="price">$89.99<small>+TAX</small></span></li>
           <li><span class="nm">Full Synthetic<small>Up to 5 qts with standard filter</small></span><span class="dots"></span><span class="price">$119.99<small>+TAX</small></span></li>
+          <li><span class="nm">High Mileage<small>Up to 5 qts with standard filter</small></span><span class="dots"></span><span class="price">$89.99<small>+TAX</small></span></li>
           <li><span class="nm">Premium AMSOIL OE<span class="am-tag" aria-hidden="true">AMSOIL</span><small>Up to 5 qts with standard filter</small></span><span class="dots"></span><span class="price">$139.99<small>+TAX</small></span></li>
-          <li><span class="nm">Premium AMSOIL XL/Signature<span class="am-tag" aria-hidden="true">AMSOIL</span><small>Up to 5 qts with filter</small></span><span class="dots"></span><span class="price">$149.99<small>+TAX</small></span></li>
-          <li class="addon"><span class="nm">Premium Synthetic Oil Filter Upgrade<small>Diesel filter on 1 yr or newer</small></span><span class="dots"></span><span class="price">$75.99<small>+TAX</small></span></li>
+          <li><span class="nm">Premium AMSOIL XL/Signature<span class="am-tag" aria-hidden="true">AMSOIL</span><small>Up to 5 qts with standard filter. Premium recommended.</small></span><span class="dots"></span><span class="price">$149.99<small>+TAX</small></span></li>
+          <li class="addon"><span class="nm">Premium Synthetic Oil Filter Upgrade<small>Diesel filter on 1 yr or newer.</small></span><span class="dots"></span><span class="price">$15.00<small>+TAX</small></span></li>
         </ul>
+        <p class="menu-note"><b>Diesel</b>Diesel filters on vehicles 1 year or newer are $75.99 +TAX.</p>
       </div>
 
       <div class="cats">
@@ -1630,7 +1651,7 @@
             <li><span>Transmission Drain &amp; Fill<span class="note">Up to 5 qts, most vehicles</span></span><span class="price">From $199.99<small>+TAX +ENV FEE</small></span></li>
             <li><span>CVT Drain &amp; Fill<span class="note">Up to 5 qts</span></span><span class="price">$329.99<small>+TAX +ENV FEE</small></span></li>
             <li><span>Transmission Filter / Gasket Service<span class="note">Fluid, filter and gasket</span></span><span class="price">From $449.99<small>+TAX +ENV FEE</small></span></li>
-            <li><span>Synthetic Differential / Transfer Case Drain &amp; Fill<span class="note">Up to 2 qt</span></span><span class="price">From $164.99<small>+TAX +ENV FEE</small></span></li>
+            <li><span>Differential / Transfer Case Drain &amp; Fill<span class="note">Synthetic, up to 2 qts</span></span><span class="price">From $164.99<small>+TAX +ENV FEE</small></span></li>
           </ul>
         </div>
         <div class="cat">
@@ -1685,7 +1706,7 @@
       <div class="center">
         <p class="kick">How it works</p>
         <h2 class="h2">Transmission service <em>rundown</em></h2>
-        <p class="intro">Transmission drain &amp; fill from $199.99.<br>Filter, fluid and gasket service from $449.99.</p>
+        <p class="intro">Transmission drain &amp; fill from $199.99.<br>Filter, fluid and gasket service from $449.99.<br><span class="qual">For most vehicles.</span></p>
       </div>
       <div class="tx-card">
         <svg class="diagram" id="dia" data-step="1" viewBox="0 0 920 510" role="img" aria-labelledby="dia-t">
