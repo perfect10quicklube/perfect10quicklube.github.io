@@ -323,7 +323,7 @@
   /* Fills down the left column and then down the right, so the markup order is
      the reading order on a phone too. Three rows is the whole list: a seventh
      item would open an implicit third column. */
-  .oil { list-style: none; margin: 0; padding: 6px 34px 10px; display: grid;
+  .oil { list-style: none; margin: 0; padding: 6px 34px 22px; display: grid;
          grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto);
          grid-auto-flow: column; gap: 0 46px; }
   /* The rule at the foot of each column would butt against the card edge. */
@@ -334,14 +334,16 @@
   .oil .dots { border-bottom: 2px dotted var(--line); transform: translateY(-6px); }
   .price { font: 400 28px/1 var(--display); color: var(--red); white-space: nowrap; text-align: right; }
   .price small { display: block; font: 800 10.5px/1.2 var(--body); letter-spacing: .12em; color: var(--ph); margin-top: 4px; }
-  /* A price exception is easy to miss in a row's small print, so it gets a
-     panel of its own at the foot of the card. The amber is laid over whatever
-     the card is, so it tints cream in the day and warm brown at night. */
-  .menu-note { display: flex; align-items: center; gap: 12px; margin: 0 34px 24px;
-    padding: 13px 16px; background: rgba(255, 197, 49, .18); border-radius: 14px;
-    font: 600 15px/1.45 var(--body); color: var(--ink); }
-  .menu-note b { flex: none; background: var(--yellow); color: #2A2118; border-radius: 999px;
-    padding: 6px 11px; font: 800 11px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+  /* A price exception is easy to miss in a row's small print, so it gets a panel.
+     It sits inside the row it belongs to and spans that row's three columns: at
+     the foot of the card it read as a footnote on every price above it. The
+     amber is laid over whatever the card is, so it tints cream in the day and
+     warm brown at night. */
+  .oil .row-note { grid-column: 1 / -1; display: flex; align-items: center; gap: 11px;
+    margin: 13px 0 0; padding: 11px 14px; background: rgba(255, 197, 49, .18);
+    border-radius: 12px; font: 600 14.5px/1.4 var(--body); color: var(--ink); }
+  .oil .row-note b { flex: none; background: var(--yellow); color: #2A2118; border-radius: 999px;
+    padding: 5px 10px; font: 800 10.5px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
   .am-tag { display: inline-block; margin-left: 8px; vertical-align: 2px; background: var(--navy); color: #fff; font: 800 10.5px/1 var(--body); letter-spacing: .14em; padding: 5px 9px; border-radius: 999px; }
 
   .cats { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
@@ -556,9 +558,9 @@
     .am .swoosh { display: none; }
     .steps li { grid-template-columns: 56px 1fr; }
     .steps .badge { width: 52px; height: 52px; font-size: 21px; }
-    .oil { padding: 6px 20px 6px; }
+    .oil { padding: 6px 20px 20px; }
     /* Stacks on a phone: the tag sits over the sentence rather than beside it. */
-    .menu-note { flex-direction: column; align-items: flex-start; gap: 9px; margin: 0 20px 20px; }
+    .oil .row-note { flex-direction: column; align-items: flex-start; gap: 9px; }
     .cat { padding: 22px 20px 18px; }
     .cat li { flex-direction: column; gap: 4px; }
     .cat .price { text-align: left; }
@@ -1664,9 +1666,8 @@
           <li><span class="nm">High Mileage<small>Up to 5 qts with standard filter</small></span><span class="dots"></span><span class="price">$89.99<small>+TAX</small></span></li>
           <li><span class="nm">Premium AMSOIL OE<span class="am-tag" aria-hidden="true">AMSOIL</span><small>Up to 5 qts with standard filter</small></span><span class="dots"></span><span class="price">$139.99<small>+TAX</small></span></li>
           <li><span class="nm">Premium AMSOIL XL/Signature<span class="am-tag" aria-hidden="true">AMSOIL</span><small>Up to 5 qts with standard filter. Premium recommended.</small></span><span class="dots"></span><span class="price">$149.99<small>+TAX</small></span></li>
-          <li class="addon"><span class="nm">Premium Synthetic Oil Filter Upgrade<small>Diesel filter on 1 yr or newer.</small></span><span class="dots"></span><span class="price">$15.00<small>+TAX</small></span></li>
+          <li class="addon"><span class="nm">Premium Synthetic Oil Filter Upgrade<small>Diesel filter on 1 yr or newer.</small></span><span class="dots"></span><span class="price">$15.00<small>+TAX</small></span><p class="row-note"><b>Diesel</b>Diesel filters on vehicles 1 year or newer are $75.99 +TAX.</p></li>
         </ul>
-        <p class="menu-note"><b>Diesel</b>Diesel filters on vehicles 1 year or newer are $75.99 +TAX.</p>
       </div>
 
       <div class="cats">
