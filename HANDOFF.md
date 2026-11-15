@@ -114,9 +114,12 @@ layout. Touch screens get 44px tap targets.
   Cloudflare forwards those to the clean address.
 - **This repo's worker is named `perfect10quicklube-v3`**, so deploying it can
   never overwrite the live site.
-- Launch (not done yet): attach perfect10quicklube.com to the worker, turn off
-  the workers.dev address, submit the sitemap to Google Search Console, point
-  the Google Business Profile at the domain.
+- **Version 3 is a Cloudflare Pages project**, `perfect10quicklube-v3`, at
+  `https://perfect10quicklube-v3.pages.dev`. It deploys when `main` is pushed.
+- **Build version 3 with one command:** `python design/v3/tools/build.py staging`
+  (or `launch`). It runs every step in order and checks the result.
+- **Launch (not done yet): follow [LAUNCH.md](LAUNCH.md).** It is the ordered
+  runbook, including what is deliberately left out of launch day.
 
 ## 7. Testing workflow used for v1
 

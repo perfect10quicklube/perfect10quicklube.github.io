@@ -150,6 +150,10 @@ HEAD = f"""<meta name="description" content="{DESC}">
 <meta name="robots" content="{ROBOTS}">
 <meta name="theme-color" content="#FFFBF3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B0D16" media="(prefers-color-scheme: dark)">{CANON}
+<meta name="geo.region" content="US-MN">
+<meta name="geo.placename" content="Spring Lake Park">
+<meta name="geo.position" content="45.12412;-93.24734">
+<meta name="ICBM" content="45.12412, -93.24734">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Perfect “10” Quick Lube">
 <meta property="og:title" content="Oil Change in Spring Lake Park, MN | Perfect “10” Quick Lube">

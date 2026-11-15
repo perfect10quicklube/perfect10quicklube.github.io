@@ -5,11 +5,16 @@ They used to be left over from the old site, on the old lettering, the old
 icon and a stylesheet that no longer exists. These are generated to match the
 home page instead, and the wording describes what version 3 actually does.
 
-    python design/v3/tools/build-pages.py site
+    python design/v3/tools/build-pages.py site [--staging]
 """
 import pathlib, sys
 
 OUT = pathlib.Path(sys.argv[1])
+# The review copy keeps every page out of search and names no canonical
+# address, for the reason given at the top of seo.py. The launch copy does the
+# opposite: each page says which address is the real one.
+STAGING = "--staging" in sys.argv
+SITE = "https://perfect10quicklube.com"
 UPDATED = "October 24, 2026"
 PHONE = "763-783-5700"
 TEL = "tel:+17637835700"
@@ -104,7 +109,7 @@ SHELL = """<!doctype html>
 <meta name="color-scheme" content="light dark">
 <title>{title} | Perfect “10” Quick Lube</title>
 <meta name="description" content="{desc}">
-<meta name="robots" content="{robots}">
+<meta name="robots" content="{robots}">{canon}
 <meta name="theme-color" content="#FFFBF3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B0D16" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/icon-p10-32.png" sizes="32x32" type="image/png">
@@ -284,7 +289,13 @@ PAGES = [
 ]
 
 for name, title, desc, robots, body in PAGES:
-    html = SHELL.format(title=title, desc=desc, robots=robots, css=CSS,
+    # The not-found page is never indexed and never has a canonical address:
+    # it answers for every address that does not exist.
+    listed = robots.startswith("index")
+    canon = f'\n<link rel="canonical" href="{SITE}/{name[:-5]}">' if listed and not STAGING else ""
+    if STAGING:
+        robots = "noindex, nofollow"
+    html = SHELL.format(title=title, desc=desc, robots=robots, canon=canon, css=CSS,
                         body=body, tel=TEL, phone=PHONE, address=ADDRESS)
     (OUT / name).write_text(html, encoding="utf-8")
     print(f"  {name:22} {len(html):>6} bytes")
