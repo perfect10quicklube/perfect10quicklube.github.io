@@ -443,6 +443,9 @@
 
   .peekaboo { display: none; position: absolute; left: 0; top: 0; z-index: 30;
     width: clamp(70px, 7.5vw, 110px); transform: translateX(-130%); transform-origin: 0 65.5%; }
+
+  .peekaboo.up { position: fixed; top: auto; bottom: 0; width: clamp(120px, 12vw, 180px);
+    transform: translateY(130%); transform-origin: 27.2% 100%; }
   :root[data-motion="on"] .peekaboo { display: block; }
   .peekaboo img { width: 100%; height: auto; }
 
@@ -1876,7 +1879,8 @@
     </div>
   </section>
 
-  <div class="peekaboo" aria-hidden="true"><img data-src="assets/mascot-peek.webp" alt="" width="232" height="342" decoding="async" draggable="false"></div>
+  <div class="peekaboo side" aria-hidden="true"><img data-src="assets/mascot-peek.webp" alt="" width="232" height="342" decoding="async" draggable="false"></div>
+  <div class="peekaboo up" aria-hidden="true"><img data-src="assets/mascot-peek-up.webp" alt="" width="333" height="272" decoding="async" draggable="false"></div>
 </main>
 
 <footer class="site">
@@ -2033,27 +2037,39 @@
   })();
 
   (function () {
-    var box = document.querySelector(".peekaboo");
-    if (!box || !box.animate) return;
-    var img = box.querySelector("img");
-    var root = document.documentElement;
+    var side = document.querySelector(".peekaboo.side"), up = document.querySelector(".peekaboo.up");
+    if (!side || !up || !side.animate) return;
+    var root = document.documentElement, header = document.querySelector("header.site");
     var MAX = 5, REST = 15000, FIRST = 3000, SETTLE = 300, DUR = 3400, LOOK = 2000;
-    var seen = 0, last = -REST, born = performance.now(), run = null, lastAt = -1, idle = 0, pads = null, ready = null, tick = 0;
-    var header = document.querySelector("header.site");
-    var blocks = [].slice.call(document.querySelectorAll("main > *")).filter(function (el) { return el !== box; });
+    var RISE = 0.7;
+    var seen = 0, last = -REST, born = performance.now(), run = null, who = null;
+    var lastAt = "", lastKind = "", upRight = false, idle = 0, pads = null, ready = null, tick = 0, moved = -1e9;
+    var blocks = [].slice.call(document.querySelectorAll("main > *")).filter(function (el) { return !el.classList.contains("peekaboo"); });
 
-    var AWAY = "translateX(-130%) rotate(-12deg)";
-    var STEPS = [
-      { offset: 0,    transform: "translateX(-130%) rotate(-16deg)", easing: "cubic-bezier(.2,.75,.3,1)" },
-      { offset: 0.17, transform: "translateX(-3%) rotate(5deg)",  easing: "ease-in-out" },
-      { offset: 0.27, transform: "translateX(-3%) rotate(-2deg)", easing: "ease-in-out" },
-      { offset: 0.35, transform: "translateX(-3%) rotate(0deg)",  easing: "ease-in-out" },
-      { offset: 0.50, transform: "translateX(-3%) rotate(-7deg)", easing: "ease-in-out" },
-      { offset: 0.64, transform: "translateX(-3%) rotate(4deg)",  easing: "ease-in-out" },
-      { offset: 0.74, transform: "translateX(-3%) rotate(0deg)" },
-      { offset: 0.84, transform: "translateX(-3%) rotate(0deg)",  easing: "cubic-bezier(.5,0,.8,.4)" },
-      { offset: 1,    transform: AWAY }
-    ];
+    var AWAY = { side: "translateX(-130%) rotate(-12deg)", up: "translateY(130%) rotate(0deg)" };
+    var STEPS = {
+      side: [
+        { offset: 0,    transform: "translateX(-130%) rotate(-16deg)", easing: "cubic-bezier(.2,.75,.3,1)" },
+        { offset: 0.17, transform: "translateX(-3%) rotate(5deg)",  easing: "ease-in-out" },
+        { offset: 0.27, transform: "translateX(-3%) rotate(-2deg)", easing: "ease-in-out" },
+        { offset: 0.35, transform: "translateX(-3%) rotate(0deg)",  easing: "ease-in-out" },
+        { offset: 0.50, transform: "translateX(-3%) rotate(-7deg)", easing: "ease-in-out" },
+        { offset: 0.64, transform: "translateX(-3%) rotate(4deg)",  easing: "ease-in-out" },
+        { offset: 0.74, transform: "translateX(-3%) rotate(0deg)" },
+        { offset: 0.84, transform: "translateX(-3%) rotate(0deg)",  easing: "cubic-bezier(.5,0,.8,.4)" },
+        { offset: 1,    transform: AWAY.side }
+      ],
+
+      up: [
+        { offset: 0,    transform: "translateY(130%) rotate(0deg)", easing: "cubic-bezier(.2,.75,.3,1)" },
+        { offset: 0.16, transform: "translateY(30%) rotate(-3deg)", easing: "ease-in-out" },
+        { offset: 0.32, transform: "translateY(31%) rotate(6deg)",  easing: "ease-in-out" },
+        { offset: 0.50, transform: "translateY(31%) rotate(-6deg)", easing: "ease-in-out" },
+        { offset: 0.64, transform: "translateY(30%) rotate(0deg)" },
+        { offset: 0.84, transform: "translateY(30%) rotate(0deg)",  easing: "cubic-bezier(.5,0,.8,.4)" },
+        { offset: 1,    transform: AWAY.up }
+      ]
+    };
     function moves() { return root.getAttribute("data-motion") === "on"; }
 
     function measure() {
@@ -2073,46 +2089,94 @@
       });
     }
 
-    function pick() {
+    function bands() {
       if (!pads) measure();
-      var h = box.offsetHeight, vh = window.innerHeight, best = null;
-      var lo = (header ? Math.max(0, header.getBoundingClientRect().bottom) : 0) + 8, hi = vh - 8;
+      var out = [];
       for (var i = 1; i < blocks.length; i++) {
-        var top = blocks[i - 1].getBoundingClientRect().bottom - pads[i - 1].below;
-        var bot = blocks[i].getBoundingClientRect().top + pads[i].above;
-        var mid = (top + bot) / 2;
-        if (bot - top < h + 24 || i === lastAt || mid - h / 2 < lo || mid + h / 2 > hi) continue;
-        if (!best || Math.abs(mid - vh / 2) < Math.abs(best.mid - vh / 2)) best = { at: i, mid: mid };
+        out.push({ at: i,
+                   top: blocks[i - 1].getBoundingClientRect().bottom - pads[i - 1].below,
+                   bot: blocks[i].getBoundingClientRect().top + pads[i].above });
       }
+      return out;
+    }
+
+    function fromSide(list) {
+      var h = side.offsetHeight, vh = window.innerHeight, best = null;
+      var lo = (header ? Math.max(0, header.getBoundingClientRect().bottom) : 0) + 8, hi = vh - 8;
+      list.forEach(function (b) {
+        var mid = (b.top + b.bot) / 2;
+        if (b.bot - b.top < h + 24 || "side" + b.at === lastAt || mid - h / 2 < lo || mid + h / 2 > hi) return;
+        if (!best || Math.abs(mid - vh / 2) < Math.abs(best.mid - vh / 2)) best = { kind: "side", at: b.at, mid: mid };
+      });
       return best;
+    }
+
+    function fromBelow(list) {
+      var need = up.offsetHeight * RISE + 12, vh = window.innerHeight, best = null;
+      list.forEach(function (b) {
+        if (b.bot >= vh && b.top <= vh - need && "up" + b.at !== lastAt) best = { kind: "up", at: b.at };
+      });
+      return best;
+    }
+
+    function pick() {
+      var list = bands(), s = fromSide(list), u = fromBelow(list);
+      return u && (lastKind !== "up" || !s) ? u : s;
     }
 
     function load() {
       if (!ready) {
-        ready = new Promise(function (done) {
-          img.onload = function () { done(true); };
-          img.onerror = function () { done(false); };
-          img.src = img.getAttribute("data-src");
-        });
+        ready = Promise.all([side, up].map(function (box) {
+          var img = box.querySelector("img");
+          return new Promise(function (done) {
+            img.onload = function () { done(true); };
+            img.onerror = function () { done(false); };
+            img.src = img.getAttribute("data-src");
+            if (img.decode) img.decode().then(function () { done(true); }, function () {});
+          });
+        })).then(function (all) { return all[0] && all[1]; });
       }
       return ready;
     }
 
-    function peek() {
-      var g = pick();
-      if (!g) return;
-      var ref = (box.offsetParent || document.body).getBoundingClientRect().top;
-      box.style.top = Math.round(g.mid - ref - box.offsetHeight / 2) + "px";
-      lastAt = g.at; seen++; last = performance.now();
-      run = box.animate(STEPS, { duration: DUR });
-      run.onfinish = run.oncancel = function () { run = null; };
+    function play(el, steps, opts) {
+      var a = el.animate(steps, opts);
+      run = a; who = el;
+      a.onfinish = a.oncancel = function () { if (run === a) { run = null; who = null; } };
+    }
+
+    function peek(g) {
+      if (g.kind === "side") {
+        var ref = (side.offsetParent || document.body).getBoundingClientRect().top;
+        side.style.top = Math.round(g.mid - ref - side.offsetHeight / 2) + "px";
+      } else {
+        var vw = root.clientWidth, w = up.offsetWidth;
+        var from = upRight ? 0.55 : 0.05, to = upRight ? 0.85 : 0.3;
+        var x = vw * (from + Math.random() * (to - from));
+        up.style.left = Math.round(Math.max(8, Math.min(vw - w - 8, x))) + "px";
+        upRight = !upRight;
+      }
+      lastAt = g.kind + g.at; lastKind = g.kind; seen++; last = performance.now();
+      play(g.kind === "up" ? up : side, STEPS[g.kind], { duration: DUR });
+    }
+
+    function away() {
+      if (!run) return;
+      var el = who, from = getComputedStyle(el).transform;
+      run.cancel();
+      play(el, [{ transform: from }, { transform: el === up ? AWAY.up : AWAY.side }], { duration: 220, easing: "ease-in" });
     }
 
     function maybe() {
       var now = performance.now();
       if (seen >= MAX) { clearInterval(tick); return; }
-      if (!moves() || run || document.hidden || now - last < REST || now - born < FIRST || !pick()) return;
-      load().then(function (ok) { if (ok && moves() && !run && !document.hidden) peek(); });
+
+      if (!moves() || run || document.hidden || now - last < REST || now - born < FIRST || now - moved < SETTLE || !pick()) return;
+      load().then(function (ok) {
+        if (!ok || !moves() || run || document.hidden) return;
+        var g = pick();
+        if (g) peek(g);
+      });
     }
 
     function start() {
@@ -2122,6 +2186,8 @@
     }
     window.addEventListener("scroll", function () {
       if (!moves()) return;
+      moved = performance.now();
+      if (who === up) away();
       start();
       clearTimeout(idle);
       idle = setTimeout(maybe, SETTLE);
@@ -2132,14 +2198,9 @@
       if (run) run.cancel();
       clearInterval(tick); tick = 0;
     });
+    side.addEventListener("pointerdown", away);
+    up.addEventListener("pointerdown", away);
     start();
-    box.addEventListener("pointerdown", function () {
-      if (!run) return;
-      var from = getComputedStyle(box).transform;
-      run.cancel();
-      run = box.animate([{ transform: from }, { transform: AWAY }], { duration: 220, easing: "ease-in" });
-      run.onfinish = run.oncancel = function () { run = null; };
-    });
   })();
 </script>
 
