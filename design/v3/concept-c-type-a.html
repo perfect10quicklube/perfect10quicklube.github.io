@@ -137,8 +137,8 @@
      removes right-click save, drag to the desktop and the long-press menu
      on a phone, which is how a picture actually walks. Anyone who opens
      the dev tools can still reach the file; this is friction, not a lock.
-     None of the three sit inside a link, so there is no interaction to lose. */
-  .runner, .peek, .foot-road img {
+     None of them sit inside a link, so there is no interaction to lose. */
+  .runner, .peek, .foot-road img, .peekaboo img {
     pointer-events: none;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
@@ -271,7 +271,9 @@
   .scene svg.land path { transition: fill .8s ease; }
   /* The wing sweeps a long way left of the bird, so the art starts well
      clear of the Coupons button rather than at the center line. */
-  .runner { position: absolute; z-index: 3; width: clamp(250px, 30vw, 420px); left: 50%; bottom: 20%; }
+  /* 15% larger at the owner's request (2026-11-25). The left edge stays put,
+     so he grows right and up and the wing keeps its clearance. */
+  .runner { position: absolute; z-index: 3; width: clamp(288px, 34.5vw, 483px); left: 50%; bottom: 20%; }
 
   /* Stats band */
   .stats { background: var(--red); color: #fff; padding: 26px 0; }
@@ -485,6 +487,18 @@
   .hours dd { margin: 0; color: var(--yellow); }
   .hours .addr { margin: 26px 0 4px; font-weight: 700; letter-spacing: .04em; font-size: 15px; }
   .hours .tel { font: 400 30px/1.1 var(--display); color: #fff; text-decoration: none; }
+  /* White, not the yellow of the times: it is a note about them, not a fourth row. */
+  .hours .closed { margin: 16px 0 0; font-weight: 800; font-size: 16px; letter-spacing: .04em; }
+
+  /* ================= Peek-a-boo ================= */
+  /* Now and then the bird's head leans in from the left edge and ducks back
+     out. The script picks when and where; this only places him off screen,
+     ready. He exists only while the page is set to move. The turning point
+     is where his neck meets the edge, so the neck stays put as he nods. */
+  .peekaboo { display: none; position: absolute; left: 0; top: 0; z-index: 30;
+    width: clamp(70px, 7.5vw, 110px); transform: translateX(-130%); transform-origin: 0 65.5%; }
+  :root[data-motion="on"] .peekaboo { display: block; }
+  .peekaboo img { width: 100%; height: auto; }
 
   /* ================= Footer ================= */
   footer.site { background: #0E1222; color: #D5CCBD; overflow: hidden; }
@@ -544,7 +558,9 @@
     .orb.moon { box-shadow: inset -12px -3px 0 0 #FFF0C8; }
     .hero .kick { padding-right: 60px; }
     .scene { height: 230px; margin-top: 0; }
-    .runner { width: 290px; left: auto; right: -4px; bottom: 22%; }
+    /* 15% larger too, except on the narrowest phones, where that would push
+       the tail off the screen. */
+    .runner { width: min(333px, 100vw - 14px); left: auto; right: -4px; bottom: 22%; }
     .ctas .pill { flex: 1 1 100%; }
     .stats ul { grid-template-columns: 1fr; gap: 12px; }
     /* Back to a row on a phone: the band is full width there, so the pair
@@ -1983,11 +1999,15 @@
           <dt>Saturday</dt><dd>8AM – 5PM</dd>
           <dt>Sunday</dt><dd>10AM – 4PM</dd>
         </dl>
+        <p class="closed">Closed on all major holidays.</p>
         <p class="addr">PERFECT “10” QUICK LUBE · 1001 COUNTY RD 10 NE, SPRING LAKE PARK, MN 55432</p>
         <a class="tel" href="tel:+17637835700">763-783-5700</a>
       </div>
     </div>
   </section>
+
+  <!-- The peek-a-boo head. Cut from the mascot drawing by tools/make-peek.py. -->
+  <div class="peekaboo" aria-hidden="true"><img src="assets/mascot-peek.webp" alt="" width="232" height="342" loading="lazy" decoding="async" draggable="false"></div>
 </main>
 
 <footer class="site">
@@ -2150,6 +2170,114 @@
     });
     document.addEventListener("p10c-motion", show);
     show();
+  })();
+
+  /* Peek-a-boo. Now and then, when the guest stops scrolling, the bird's head
+     leans in from the left edge, looks around and ducks back out.
+     - Only into the empty band between two blocks of the page, so he never
+       covers a price, a coupon or the phone number.
+     - At most four times a visit, at least 25 seconds apart, never in the
+       first five seconds, never twice running in the same place.
+     - Only while the page is set to move. Turning movement off sends him away.
+     - A tap sends him off early. */
+  (function () {
+    var box = document.querySelector(".peekaboo");
+    if (!box || !box.animate) return;
+    var img = box.querySelector("img");
+    var root = document.documentElement;
+    var MAX = 4, REST = 25000, FIRST = 5000, SETTLE = 400, DUR = 3000;
+    var seen = 0, last = -REST, born = performance.now(), run = null, lastAt = -1, idle = 0, pads = null, ready = null;
+    var blocks = [].slice.call(document.querySelectorAll("main > *")).filter(function (el) { return el !== box; });
+    // Parked well past the edge: tilted, the beak tip reaches further than the head is wide.
+    var AWAY = "translateX(-130%) rotate(-12deg)";
+    var STEPS = [
+      { offset: 0,    transform: "translateX(-130%) rotate(-16deg)", easing: "cubic-bezier(.2,.75,.3,1)" },
+      { offset: 0.17, transform: "translateX(-3%) rotate(5deg)",  easing: "ease-in-out" },
+      { offset: 0.27, transform: "translateX(-3%) rotate(-2deg)", easing: "ease-in-out" },
+      { offset: 0.35, transform: "translateX(-3%) rotate(0deg)",  easing: "ease-in-out" },
+      { offset: 0.50, transform: "translateX(-3%) rotate(-7deg)", easing: "ease-in-out" },
+      { offset: 0.64, transform: "translateX(-3%) rotate(4deg)",  easing: "ease-in-out" },
+      { offset: 0.74, transform: "translateX(-3%) rotate(0deg)" },
+      { offset: 0.84, transform: "translateX(-3%) rotate(0deg)",  easing: "cubic-bezier(.5,0,.8,.4)" },
+      { offset: 1,    transform: AWAY }
+    ];
+    function moves() { return root.getAttribute("data-motion") === "on"; }
+
+    // How far each block's content sits inside its top and bottom edges. A
+    // section's padding is empty; a band like the red stats strip is all
+    // content. Kept relative to the block's edges, so an FAQ answer opening
+    // higher up, which moves everything below it, changes nothing here.
+    function measure() {
+      pads = blocks.map(function (b) {
+        if (b.tagName !== "SECTION") return { above: 0, below: 0 };
+        var r = b.getBoundingClientRect(), top = Infinity, bot = -Infinity;
+        var all = b.querySelectorAll("*");
+        for (var i = 0; i < all.length; i++) {
+          var q = all[i].getBoundingClientRect();
+          if (q.width < 1 || q.height < 1) continue;
+          // The hills and road behind the hero run edge to edge; they are scenery, not content.
+          if (all[i].tagName.toLowerCase() === "svg" && q.width >= root.clientWidth - 1) continue;
+          if (q.top < top) top = q.top;
+          if (q.bottom > bot) bot = q.bottom;
+        }
+        return top === Infinity ? { above: 0, below: 0 } : { above: top - r.top, below: r.bottom - bot };
+      });
+    }
+
+    // The empty bands now on screen, in screen coordinates, tall enough for the head.
+    function pick() {
+      if (!pads) measure();
+      var h = box.offsetHeight, vh = window.innerHeight, best = null;
+      for (var i = 1; i < blocks.length; i++) {
+        var top = blocks[i - 1].getBoundingClientRect().bottom - pads[i - 1].below;
+        var bot = blocks[i].getBoundingClientRect().top + pads[i].above;
+        var mid = (top + bot) / 2;
+        if (bot - top < h + 24 || i === lastAt || mid < vh * 0.3 || mid > vh * 0.75) continue;
+        if (!best || Math.abs(mid - vh * 0.52) < Math.abs(best.mid - vh * 0.52)) best = { at: i, mid: mid };
+      }
+      return best;
+    }
+
+    // The head is only fetched once someone with movement on starts scrolling.
+    function load() {
+      if (!ready) {
+        img.loading = "eager";
+        ready = (img.decode ? img.decode() : Promise.resolve()).then(function () { return true; }, function () { return false; });
+      }
+      return ready;
+    }
+
+    function peek() {
+      var g = pick();
+      if (!g) return;
+      var ref = (box.offsetParent || document.body).getBoundingClientRect().top;
+      box.style.top = Math.round(g.mid - ref - box.offsetHeight / 2) + "px";
+      lastAt = g.at; seen++; last = performance.now();
+      run = box.animate(STEPS, { duration: DUR });
+      run.onfinish = run.oncancel = function () { run = null; };
+    }
+
+    function maybe() {
+      var now = performance.now();
+      if (!moves() || run || seen >= MAX || document.hidden || now - last < REST || now - born < FIRST || !pick()) return;
+      load().then(function (ok) { if (ok && moves() && !run && !document.hidden) peek(); });
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!moves()) return;
+      load();
+      clearTimeout(idle);
+      idle = setTimeout(maybe, SETTLE);
+    }, { passive: true });
+    window.addEventListener("resize", function () { pads = null; });
+    document.addEventListener("p10c-motion", function () { if (!moves() && run) run.cancel(); });
+    box.addEventListener("pointerdown", function () {
+      if (!run) return;
+      var from = getComputedStyle(box).transform;
+      run.cancel();
+      run = box.animate([{ transform: from }, { transform: AWAY }], { duration: 220, easing: "ease-in" });
+      run.onfinish = run.oncancel = function () { run = null; };
+    });
   })();
 </script>
 

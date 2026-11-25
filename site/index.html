@@ -131,7 +131,7 @@
   body { margin: 0; background: var(--page); color: var(--ink); font: 400 17.5px/1.65 var(--body); overflow-x: hidden; }
   img { display: block; max-width: 100%; height: auto; }
 
-  .runner, .peek, .foot-road img {
+  .runner, .peek, .foot-road img, .peekaboo img {
     pointer-events: none;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
@@ -246,7 +246,7 @@
   .scene svg.land { position: absolute; inset: 0; width: 100%; height: 100%; }
   .scene svg.land path { transition: fill .8s ease; }
 
-  .runner { position: absolute; z-index: 3; width: clamp(250px, 30vw, 420px); left: 50%; bottom: 20%; }
+  .runner { position: absolute; z-index: 3; width: clamp(288px, 34.5vw, 483px); left: 50%; bottom: 20%; }
 
   .stats { background: var(--red); color: #fff; padding: 26px 0; }
   .stats ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -439,6 +439,13 @@
   .hours .addr { margin: 26px 0 4px; font-weight: 700; letter-spacing: .04em; font-size: 15px; }
   .hours .tel { font: 400 30px/1.1 var(--display); color: #fff; text-decoration: none; }
 
+  .hours .closed { margin: 16px 0 0; font-weight: 800; font-size: 16px; letter-spacing: .04em; }
+
+  .peekaboo { display: none; position: absolute; left: 0; top: 0; z-index: 30;
+    width: clamp(70px, 7.5vw, 110px); transform: translateX(-130%); transform-origin: 0 65.5%; }
+  :root[data-motion="on"] .peekaboo { display: block; }
+  .peekaboo img { width: 100%; height: auto; }
+
   footer.site { background: #0E1222; color: #D5CCBD; overflow: hidden; }
 
   .foot-road { position: relative; height: 176px; }
@@ -492,7 +499,8 @@
     .orb.moon { box-shadow: inset -12px -3px 0 0 #FFF0C8; }
     .hero .kick { padding-right: 60px; }
     .scene { height: 230px; margin-top: 0; }
-    .runner { width: 290px; left: auto; right: -4px; bottom: 22%; }
+
+    .runner { width: min(333px, 100vw - 14px); left: auto; right: -4px; bottom: 22%; }
     .ctas .pill { flex: 1 1 100%; }
     .stats ul { grid-template-columns: 1fr; gap: 12px; }
 
@@ -1861,11 +1869,14 @@
           <dt>Saturday</dt><dd>8AM – 5PM</dd>
           <dt>Sunday</dt><dd>10AM – 4PM</dd>
         </dl>
+        <p class="closed">Closed on all major holidays.</p>
         <p class="addr">PERFECT “10” QUICK LUBE · 1001 COUNTY RD 10 NE, SPRING LAKE PARK, MN 55432</p>
         <a class="tel" href="tel:+17637835700">763-783-5700</a>
       </div>
     </div>
   </section>
+
+  <div class="peekaboo" aria-hidden="true"><img src="assets/mascot-peek.webp" alt="" width="232" height="342" loading="lazy" decoding="async" draggable="false"></div>
 </main>
 
 <footer class="site">
@@ -2019,6 +2030,100 @@
     });
     document.addEventListener("p10c-motion", show);
     show();
+  })();
+
+  (function () {
+    var box = document.querySelector(".peekaboo");
+    if (!box || !box.animate) return;
+    var img = box.querySelector("img");
+    var root = document.documentElement;
+    var MAX = 4, REST = 25000, FIRST = 5000, SETTLE = 400, DUR = 3000;
+    var seen = 0, last = -REST, born = performance.now(), run = null, lastAt = -1, idle = 0, pads = null, ready = null;
+    var blocks = [].slice.call(document.querySelectorAll("main > *")).filter(function (el) { return el !== box; });
+
+    var AWAY = "translateX(-130%) rotate(-12deg)";
+    var STEPS = [
+      { offset: 0,    transform: "translateX(-130%) rotate(-16deg)", easing: "cubic-bezier(.2,.75,.3,1)" },
+      { offset: 0.17, transform: "translateX(-3%) rotate(5deg)",  easing: "ease-in-out" },
+      { offset: 0.27, transform: "translateX(-3%) rotate(-2deg)", easing: "ease-in-out" },
+      { offset: 0.35, transform: "translateX(-3%) rotate(0deg)",  easing: "ease-in-out" },
+      { offset: 0.50, transform: "translateX(-3%) rotate(-7deg)", easing: "ease-in-out" },
+      { offset: 0.64, transform: "translateX(-3%) rotate(4deg)",  easing: "ease-in-out" },
+      { offset: 0.74, transform: "translateX(-3%) rotate(0deg)" },
+      { offset: 0.84, transform: "translateX(-3%) rotate(0deg)",  easing: "cubic-bezier(.5,0,.8,.4)" },
+      { offset: 1,    transform: AWAY }
+    ];
+    function moves() { return root.getAttribute("data-motion") === "on"; }
+
+    function measure() {
+      pads = blocks.map(function (b) {
+        if (b.tagName !== "SECTION") return { above: 0, below: 0 };
+        var r = b.getBoundingClientRect(), top = Infinity, bot = -Infinity;
+        var all = b.querySelectorAll("*");
+        for (var i = 0; i < all.length; i++) {
+          var q = all[i].getBoundingClientRect();
+          if (q.width < 1 || q.height < 1) continue;
+
+          if (all[i].tagName.toLowerCase() === "svg" && q.width >= root.clientWidth - 1) continue;
+          if (q.top < top) top = q.top;
+          if (q.bottom > bot) bot = q.bottom;
+        }
+        return top === Infinity ? { above: 0, below: 0 } : { above: top - r.top, below: r.bottom - bot };
+      });
+    }
+
+    function pick() {
+      if (!pads) measure();
+      var h = box.offsetHeight, vh = window.innerHeight, best = null;
+      for (var i = 1; i < blocks.length; i++) {
+        var top = blocks[i - 1].getBoundingClientRect().bottom - pads[i - 1].below;
+        var bot = blocks[i].getBoundingClientRect().top + pads[i].above;
+        var mid = (top + bot) / 2;
+        if (bot - top < h + 24 || i === lastAt || mid < vh * 0.3 || mid > vh * 0.75) continue;
+        if (!best || Math.abs(mid - vh * 0.52) < Math.abs(best.mid - vh * 0.52)) best = { at: i, mid: mid };
+      }
+      return best;
+    }
+
+    function load() {
+      if (!ready) {
+        img.loading = "eager";
+        ready = (img.decode ? img.decode() : Promise.resolve()).then(function () { return true; }, function () { return false; });
+      }
+      return ready;
+    }
+
+    function peek() {
+      var g = pick();
+      if (!g) return;
+      var ref = (box.offsetParent || document.body).getBoundingClientRect().top;
+      box.style.top = Math.round(g.mid - ref - box.offsetHeight / 2) + "px";
+      lastAt = g.at; seen++; last = performance.now();
+      run = box.animate(STEPS, { duration: DUR });
+      run.onfinish = run.oncancel = function () { run = null; };
+    }
+
+    function maybe() {
+      var now = performance.now();
+      if (!moves() || run || seen >= MAX || document.hidden || now - last < REST || now - born < FIRST || !pick()) return;
+      load().then(function (ok) { if (ok && moves() && !run && !document.hidden) peek(); });
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!moves()) return;
+      load();
+      clearTimeout(idle);
+      idle = setTimeout(maybe, SETTLE);
+    }, { passive: true });
+    window.addEventListener("resize", function () { pads = null; });
+    document.addEventListener("p10c-motion", function () { if (!moves() && run) run.cancel(); });
+    box.addEventListener("pointerdown", function () {
+      if (!run) return;
+      var from = getComputedStyle(box).transform;
+      run.cancel();
+      run = box.animate([{ transform: from }, { transform: AWAY }], { duration: 220, easing: "ease-in" });
+      run.onfinish = run.oncancel = function () { run = null; };
+    });
   })();
 </script>
 
