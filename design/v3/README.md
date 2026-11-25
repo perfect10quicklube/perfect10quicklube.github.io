@@ -40,7 +40,6 @@ Two tools are run by hand, not by the build:
     python design/v3/tools/scrub.py site/assets --write
 
 `make-peek.py` cuts the two peek-a-boo heads (from the side, from below) out of
-the mascot drawing. Run it again
-if the drawing changes:
+the mascot drawing. Run it again if the drawing changes:
 
     python design/v3/tools/make-peek.py
