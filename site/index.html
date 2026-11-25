@@ -1876,7 +1876,7 @@
     </div>
   </section>
 
-  <div class="peekaboo" aria-hidden="true"><img src="assets/mascot-peek.webp" alt="" width="232" height="342" loading="lazy" decoding="async" draggable="false"></div>
+  <div class="peekaboo" aria-hidden="true"><img data-src="assets/mascot-peek.webp" alt="" width="232" height="342" decoding="async" draggable="false"></div>
 </main>
 
 <footer class="site">
@@ -2037,8 +2037,9 @@
     if (!box || !box.animate) return;
     var img = box.querySelector("img");
     var root = document.documentElement;
-    var MAX = 4, REST = 25000, FIRST = 5000, SETTLE = 400, DUR = 3000;
-    var seen = 0, last = -REST, born = performance.now(), run = null, lastAt = -1, idle = 0, pads = null, ready = null;
+    var MAX = 5, REST = 15000, FIRST = 3000, SETTLE = 300, DUR = 3400, LOOK = 2000;
+    var seen = 0, last = -REST, born = performance.now(), run = null, lastAt = -1, idle = 0, pads = null, ready = null, tick = 0;
+    var header = document.querySelector("header.site");
     var blocks = [].slice.call(document.querySelectorAll("main > *")).filter(function (el) { return el !== box; });
 
     var AWAY = "translateX(-130%) rotate(-12deg)";
@@ -2075,20 +2076,24 @@
     function pick() {
       if (!pads) measure();
       var h = box.offsetHeight, vh = window.innerHeight, best = null;
+      var lo = (header ? Math.max(0, header.getBoundingClientRect().bottom) : 0) + 8, hi = vh - 8;
       for (var i = 1; i < blocks.length; i++) {
         var top = blocks[i - 1].getBoundingClientRect().bottom - pads[i - 1].below;
         var bot = blocks[i].getBoundingClientRect().top + pads[i].above;
         var mid = (top + bot) / 2;
-        if (bot - top < h + 24 || i === lastAt || mid < vh * 0.3 || mid > vh * 0.75) continue;
-        if (!best || Math.abs(mid - vh * 0.52) < Math.abs(best.mid - vh * 0.52)) best = { at: i, mid: mid };
+        if (bot - top < h + 24 || i === lastAt || mid - h / 2 < lo || mid + h / 2 > hi) continue;
+        if (!best || Math.abs(mid - vh / 2) < Math.abs(best.mid - vh / 2)) best = { at: i, mid: mid };
       }
       return best;
     }
 
     function load() {
       if (!ready) {
-        img.loading = "eager";
-        ready = (img.decode ? img.decode() : Promise.resolve()).then(function () { return true; }, function () { return false; });
+        ready = new Promise(function (done) {
+          img.onload = function () { done(true); };
+          img.onerror = function () { done(false); };
+          img.src = img.getAttribute("data-src");
+        });
       }
       return ready;
     }
@@ -2105,18 +2110,29 @@
 
     function maybe() {
       var now = performance.now();
-      if (!moves() || run || seen >= MAX || document.hidden || now - last < REST || now - born < FIRST || !pick()) return;
+      if (seen >= MAX) { clearInterval(tick); return; }
+      if (!moves() || run || document.hidden || now - last < REST || now - born < FIRST || !pick()) return;
       load().then(function (ok) { if (ok && moves() && !run && !document.hidden) peek(); });
     }
 
+    function start() {
+      if (tick || !moves() || seen >= MAX) return;
+      load();
+      tick = setInterval(maybe, LOOK);
+    }
     window.addEventListener("scroll", function () {
       if (!moves()) return;
-      load();
+      start();
       clearTimeout(idle);
       idle = setTimeout(maybe, SETTLE);
     }, { passive: true });
     window.addEventListener("resize", function () { pads = null; });
-    document.addEventListener("p10c-motion", function () { if (!moves() && run) run.cancel(); });
+    document.addEventListener("p10c-motion", function () {
+      if (moves()) { start(); return; }
+      if (run) run.cancel();
+      clearInterval(tick); tick = 0;
+    });
+    start();
     box.addEventListener("pointerdown", function () {
       if (!run) return;
       var from = getComputedStyle(box).transform;
