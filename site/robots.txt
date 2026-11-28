@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://perfect10quicklube.com/sitemap.xml
