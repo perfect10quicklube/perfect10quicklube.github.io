@@ -399,6 +399,28 @@
   .fb { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 22px; text-align: center; color: var(--ink-2); }
   .fb p { margin: 0; max-width: 52ch; }
 
+  .gift { position: relative; margin-top: 30px; display: grid; grid-template-columns: .85fr 1.15fr; gap: 26px 46px; align-items: center;
+    background: var(--navy); color: #F2EEE6; border-radius: 34px; padding: clamp(36px, 5vw, 56px); box-shadow: var(--shadow); }
+  .gift svg.ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .gift svg.ring rect { width: calc(100% - 22px); height: calc(100% - 22px); }
+  .gift .tag { display: inline-block; font: 800 11px/1 var(--body); letter-spacing: .2em; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.14); color: var(--yellow); }
+  .gift h3 { margin: 14px 0 20px; font: 400 clamp(34px, 4vw, 50px)/1.02 var(--display); color: #fff; }
+  .gift h3 em { font-style: normal; color: var(--yellow); }
+  .gift ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; font-weight: 800; font-size: 16px; letter-spacing: .03em; }
+  .gift li { display: flex; gap: 11px; align-items: center; }
+  .gift li::before { content: "\2713"; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--yellow); color: #14275C; display: grid; place-items: center; font: 800 14px/1 var(--body); }
+  .gift table { width: 100%; border-collapse: separate; border-spacing: 0 6px; margin: -6px 0; }
+  .gift thead th { padding: 0 14px 2px; text-align: left; vertical-align: bottom; font: 800 12px/1.25 var(--body); letter-spacing: .16em; text-transform: uppercase; color: rgba(242,238,230,.82); }
+  .gift thead small { display: block; font-size: 11px; letter-spacing: .1em; }
+  .gift tbody th, .gift tbody td { padding: 9px 14px; text-align: left; white-space: nowrap; background: rgba(255,255,255,.08);
+    font: 800 23px/1.1 var(--body); font-variant-numeric: tabular-nums; }
+  .gift tbody th { border-radius: 14px 0 0 14px; color: #fff; }
+  .gift tbody td:last-child { border-radius: 0 14px 14px 0; color: var(--yellow); }
+  .gift tbody small { margin-left: 4px; font-size: 13px; letter-spacing: .02em; color: #F2EEE6; opacity: .8; }
+  .gift tr.hi th, .gift tr.hi td { background: var(--yellow); color: #1D1A17; }
+  .gift tr.hi td:last-child { color: #B5141A; }
+  .gift tr.hi small { color: #1D1A17; opacity: 1; }
+
   .revs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 22px; margin-top: 40px; }
 
   .rev:nth-child(7) { grid-column: 2; }
@@ -443,7 +465,7 @@
   .hours .closed { margin: 16px 0 0; font-weight: 800; font-size: 16px; letter-spacing: .04em; }
 
   .peekaboo { display: none; position: absolute; left: 0; top: 0; z-index: 30;
-    width: clamp(70px, 7.5vw, 110px); transform: translateX(-130%); transform-origin: 0 65.5%; }
+    width: clamp(70px, 9vw, 132px); transform: translateX(-130%); transform-origin: 0 65.5%; }
 
   .peekaboo.up { position: fixed; top: auto; bottom: 0; width: clamp(120px, 12vw, 180px);
     transform: translateY(130%); transform-origin: 27.2% 100%; }
@@ -482,6 +504,7 @@
     .cps { grid-template-columns: 1fr 1fr; }
     .cp, .cp:nth-child(4), .cp:nth-child(5) { grid-column: span 1; }
     .cp:nth-child(5) { grid-column: 1 / -1; }
+    .gift { grid-template-columns: 1fr; }
     .revs { grid-template-columns: 1fr 1fr; }
 
     .rev:nth-child(7) { grid-column: 1 / -1; width: calc(50% - 11px); margin-inline: auto; }
@@ -492,6 +515,10 @@
 
     .price small, .cat .price small { font-size: 12px; letter-spacing: .08em; }
     .cp .tag { font-size: 12px; letter-spacing: .14em; }
+    .gift { padding: 34px 18px 26px; border-radius: 28px; }
+    .gift .tag, .gift thead th, .gift thead small { font-size: 12px; letter-spacing: .1em; }
+    .gift thead th, .gift tbody th, .gift tbody td { padding-inline: 10px; }
+    .gift tbody th, .gift tbody td { font-size: 20px; }
     .cat li .note { font-size: 14px; }
     .oil .nm small { font-size: 14.5px; }
     .wash .note { font-size: 12.5px; letter-spacing: .1em; }
@@ -600,6 +627,11 @@
     .dn[aria-checked="true"] .knob { left: 30px; }
     .dn { gap: 6px; font-size: 11px; }
     .bar { gap: 10px; }
+
+    .gift { padding-inline: 12px; }
+    .gift thead th, .gift tbody th, .gift tbody td { padding-inline: 7px; }
+    .gift tbody th, .gift tbody td { font-size: 17px; }
+    .gift tbody small { margin-left: 2px; font-size: 12px; letter-spacing: 0; }
   }
 
   .show-slide video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3.1; object-fit: cover; background: #0B0B0C; }
@@ -632,15 +664,16 @@
     width: var(--size, 16px); height: var(--size, 16px);
     border-radius: 0 62% 0 62%; background: var(--tone, #C8761E); opacity: .85;
   }
-  :root[data-season-active="winter"] .drift i {
-    width: var(--size, 9px); height: var(--size, 9px); border-radius: 50%;
-    background: #fff; opacity: .95;
+  :root[data-season-active="winter"] .drift i { width: var(--size, 18px); height: var(--size, 18px); opacity: .95; }
+  .drift i svg { display: block; width: 100%; height: 100%; overflow: visible;
+    fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
-    box-shadow: 0 0 0 1.5px rgba(108,142,178,.55), 0 1px 7px rgba(120,150,185,.6);
-    --tilt-a: 0deg; --tilt-b: 0deg;
-  }
-  :root[data-theme="dark"][data-season-active="winter"] .drift i {
-    box-shadow: 0 0 7px rgba(255,255,255,.95);
+  .drift i path { vector-effect: non-scaling-stroke; }
+  .drift .rim { stroke: rgba(98, 132, 170, .55); stroke-width: 3.4px; }
+  .drift .core { stroke: #fff; stroke-width: 1.8px; }
+  :root[data-theme="dark"] .drift .rim { stroke: rgba(214, 230, 255, .3); stroke-width: 4.4px; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .drift .rim { stroke: rgba(214, 230, 255, .3); stroke-width: 4.4px; }
   }
 
   .season-ground { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
@@ -1789,6 +1822,32 @@
         <div class="cp y"><svg class="ring" aria-hidden="true"><rect class="bulbs" x="9" y="9" rx="18" stroke-width="7" stroke-dasharray="0 18"/></svg><span class="tag">COOLING</span><span class="amt">$40 <small>off</small></span><h3>Radiator Service</h3></div>
         <div class="cp"><svg class="ring" aria-hidden="true"><rect class="bulbs" x="9" y="9" rx="18" stroke-width="7" stroke-dasharray="0 18"/></svg><span class="tag">FUEL</span><span class="amt">$25 <small>off</small></span><h3>Fuel Filter</h3><p>Gas or diesel.</p></div>
       </div>
+
+      <div class="gift" id="gift-cards">
+        <svg class="ring" aria-hidden="true"><rect class="bulbs" x="11" y="11" rx="26" stroke-width="8" stroke-dasharray="0 22"/></svg>
+        <div>
+          <span class="tag">GIFT CARDS</span>
+          <h3>Pre-paid gift card <em>sale!</em></h3>
+          <ul>
+            <li>Valid next day after purchase</li>
+            <li>Valid on any &amp; all services</li>
+            <li>Gift card never expires!</li>
+          </ul>
+        </div>
+        <table>
+          <thead><tr><th scope="col">Cost</th><th scope="col">Value</th><th scope="col">Savings <small>(bonus value)</small></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">$70</th><td>$85</td><td>$15 <small>(21%)</small></td></tr>
+            <tr><th scope="row">$100</th><td>$125</td><td>$25 <small>(25%)</small></td></tr>
+            <tr><th scope="row">$200</th><td>$250</td><td>$50 <small>(25%)</small></td></tr>
+            <tr><th scope="row">$300</th><td>$390</td><td>$90 <small>(30%)</small></td></tr>
+            <tr><th scope="row">$400</th><td>$520</td><td>$120 <small>(30%)</small></td></tr>
+            <tr><th scope="row">$500</th><td>$650</td><td>$150 <small>(30%)</small></td></tr>
+            <tr class="hi"><th scope="row">$750</th><td>$1,000</td><td>$250 <small>(33%)</small></td></tr>
+            <tr class="hi"><th scope="row">$1,000</th><td>$1,350</td><td>$350 <small>(35%)</small></td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="fb">
         <p>If you’re looking for more deals, we sometimes offer flash coupons on our Facebook page. Give us a follow to be the first to know. Turn on post notifications for our page and you will never miss one.</p>
         <a class="pill red" href="https://www.facebook.com/people/Perfect-10-Quick-Lube/61588833522079/" target="_blank" rel="noopener noreferrer">Follow on Facebook</a>
@@ -2041,8 +2100,9 @@
     var side = document.querySelector(".peekaboo.side"), up = document.querySelector(".peekaboo.up");
     if (!side || !up || !side.animate) return;
     var root = document.documentElement, header = document.querySelector("header.site");
-    var MAX = 5, REST = 15000, FIRST = 3000, SETTLE = 300, DUR = 3400, LOOK = 2000;
-    var RISE = 0.7;
+
+    var MAX = 12, REST = 7000, FIRST = 2000, SETTLE = 300, DUR = 3400, LOOK = 2000;
+    var RISE = 0.82;
     var seen = 0, last = -REST, born = performance.now(), run = null, who = null;
     var lastAt = "", lastKind = "", upRight = false, idle = 0, pads = null, ready = null, tick = 0, moved = -1e9;
     var blocks = [].slice.call(document.querySelectorAll("main > *")).filter(function (el) { return !el.classList.contains("peekaboo"); });
@@ -2063,11 +2123,11 @@
 
       up: [
         { offset: 0,    transform: "translateY(130%) rotate(0deg)", easing: "cubic-bezier(.2,.75,.3,1)" },
-        { offset: 0.16, transform: "translateY(30%) rotate(-3deg)", easing: "ease-in-out" },
-        { offset: 0.32, transform: "translateY(31%) rotate(6deg)",  easing: "ease-in-out" },
-        { offset: 0.50, transform: "translateY(31%) rotate(-6deg)", easing: "ease-in-out" },
-        { offset: 0.64, transform: "translateY(30%) rotate(0deg)" },
-        { offset: 0.84, transform: "translateY(30%) rotate(0deg)",  easing: "cubic-bezier(.5,0,.8,.4)" },
+        { offset: 0.16, transform: "translateY(18%) rotate(-3deg)", easing: "ease-in-out" },
+        { offset: 0.32, transform: "translateY(19%) rotate(6deg)",  easing: "ease-in-out" },
+        { offset: 0.50, transform: "translateY(19%) rotate(-6deg)", easing: "ease-in-out" },
+        { offset: 0.64, transform: "translateY(18%) rotate(0deg)" },
+        { offset: 0.84, transform: "translateY(18%) rotate(0deg)",  easing: "cubic-bezier(.5,0,.8,.4)" },
         { offset: 1,    transform: AWAY.up }
       ]
     };
@@ -2121,8 +2181,8 @@
     }
 
     function pick() {
-      var list = bands(), s = fromSide(list), u = fromBelow(list);
-      return u && (lastKind !== "up" || !s) ? u : s;
+      var list = bands(), s = fromSide(list);
+      return s || fromBelow(list);
     }
 
     function load() {
@@ -2214,6 +2274,25 @@
     var panel = document.getElementById("season-panel");
     var LEAF = ["#C8761E", "#A33A12", "#E0A62A", "#8C6B2F", "#D4542A"];
 
+    function flake(arm, middle) {
+      var g = "";
+      for (var k = 0; k < 6; k++) g += '<path d="' + arm + '" transform="rotate(' + k * 60 + ')"/>';
+      if (middle) g += '<path d="' + middle + '"/>';
+      return '<svg viewBox="-50 -50 100 100" focusable="false"><g class="rim">' + g + '</g><g class="core">' + g + "</g></svg>";
+    }
+    var FLAKES = [
+
+      flake("M0 0V-45M0-15L-10-25M0-15L10-25M0-28L-7-35M0-28L7-35M0-38L-4-42M0-38L4-42"),
+
+      flake("M0-11V-45M0-31L-9-40M0-31L9-40", "M11 0L5.5 9.5L-5.5 9.5L-11 0L-5.5-9.5L5.5-9.5Z"),
+
+      flake("M0 0V-43M-8-20H8M-5-31H5M0-43L-6-36M0-43L6-36"),
+
+      flake("M0 0V-45M0-11L-14-21M0-11L14-21M0-25L-11-34M0-25L11-34"),
+
+      flake("M0-7V-40M0-40L-7-47M0-40L7-47M0-24L-6-28M0-24L6-28", "M7 0A7 7 0 1 1-7 0A7 7 0 1 1 7 0Z")
+    ];
+
     function rand(a, b) { return a + Math.random() * (b - a); }
 
     function build() {
@@ -2233,8 +2312,13 @@
           outer.style.setProperty("--dur", rand(snow ? 11 : 9, snow ? 20 : 17).toFixed(1) + "s");
           outer.style.setProperty("--delay", (-rand(0, 18)).toFixed(1) + "s");
           inner.style.setProperty("--sway", rand(2.6, 5).toFixed(1) + "s");
-          inner.style.setProperty("--size", (snow ? rand(6, 13) : rand(11, 20)).toFixed(0) + "px");
-          if (!snow) {
+          inner.style.setProperty("--size", (snow ? rand(15, 30) : rand(11, 20)).toFixed(0) + "px");
+          if (snow) {
+
+            inner.innerHTML = FLAKES[i % FLAKES.length];
+            inner.style.setProperty("--tilt-a", rand(-50, -12).toFixed(0) + "deg");
+            inner.style.setProperty("--tilt-b", rand(12, 50).toFixed(0) + "deg");
+          } else {
             inner.style.setProperty("--tone", LEAF[i % LEAF.length]);
             inner.style.setProperty("--tilt-a", rand(-60, -10).toFixed(0) + "deg");
             inner.style.setProperty("--tilt-b", rand(10, 60).toFixed(0) + "deg");
